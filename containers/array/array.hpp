@@ -10,7 +10,8 @@ template <typename T, std::size_t N>
 class Array
 {
 private:
-    std::size_t m_capacity;
+    // In array, capacity and length remain same
+    // std::size_t m_capacity;
     std::size_t m_length;
     std::size_t m_size;           // size of object data (capacity) in bytes
 
@@ -23,36 +24,69 @@ public:
     // Destructor
     ~Array();
 
-    // Assignment operator overlopad
-    Array& operator= (T data[]);
+    /*
+     * Getters
+     */
+    constexpr std::size_t capacity(){ return m_length ; }
+    constexpr std::size_t data(){ return m_data; }
+    constexpr std::size_t length(){ return m_length; }
+    constexpr std::size_t size(){ return m_size; }
 
-    T& at(std::size_t pos) &;
-    T at(std::size_t pos) &&;
+    /*
+     * Operator overloads
+     */
+    Array& operator= (T data[]);
 
     T& operator[] (std::size_t pos) &;
     T operator[] (std::size_t pos) &&;
 
-    // Getters
-    constexpr std::size_t size(){ return m_size; }
-    std::size_t length(){ return m_length; }
-    std::size_t capacity(){ return m_capacity; }
+    // Non-member functions for operator overloads
+    friend bool operator== (Array<T, N>& lhs, Array<T, N>& rhs);
+    friend bool operator!= (Array<T, N>& lhs, Array<T, N>& rhs);
+    friend bool operator< (Array<T, N>& lhs, Array<T, N>& rhs);
+    friend bool operator<= (Array<T, N>& lhs, Array<T, N>& rhs);
+    friend bool operator>= (Array<T, N>& lhs, Array<T, N>& rhs);
+
+    /*
+     * Non-getter member functions
+     */
+    T& at(std::size_t pos) &;
+    T at(std::size_t pos) &&;
+
+    T& front() &;
+    T front() &&;
+
+    T& back() &;
+    T back() &&;
+
+    T* begin();
+    T* end();
+
+    bool empty();
+
+    void fill(T value);
+
+    void swap(Array<T, N>& other);
 };
 
 
+// Constructor
 template <typename T, std::size_t N>
 Array<T, N>::Array()
 {
+    if(!N) throw "Invalid value of array length";
+
     std::size_t size = sizeof(T) * N;
     T* data = (T*) malloc(size);
     if(!data) throw ENOMEM;
 
-    m_capacity = N;
     m_data = data;
-    m_length = 0;
+    m_length = N;
     m_size = size;
 }
 
 
+// Destructor
 template <typename T, std::size_t N>
 Array<T, N>::~Array()
 {
@@ -60,6 +94,9 @@ Array<T, N>::~Array()
 }
 
 
+/*
+ * Operator overloads
+ */
 template <typename T, std::size_t N>
 T& Array<T, N>::operator[] (std::size_t pos) &
 {
@@ -75,9 +112,33 @@ T Array<T, N>::operator[] (std::size_t pos) &&
 
 
 template <typename T, std::size_t N>
+bool operator== (Array<T, N> lhs, Array<T, N> rhs)
+{
+    for(int i = 0; i < N; i++){
+        if(lhs.m_data[i] != rhs.m_data[i]) return false;
+    }
+
+    return true;
+}
+
+
+template <typename T, std::size_t N>
+bool operator!= (Array<T, N> lhs, Array<T, N> rhs)
+{
+    for(int i = 0; i < N; i++){
+        if(lhs.m_data[i] != rhs.m_data[i]) return true;
+    }
+
+    return false;
+}
+
+
+template <typename T, std::size_t N>
 T& Array<T, N>::at(std::size_t pos) &
 {
-    if(pos >= m_length) throw std::out_of_range("Cannot value at out of range position");
+    if(pos >= m_length) throw std::out_of_range(
+        "Cannot access value at out of range position"
+    );
     return m_data[pos];
 }
 
@@ -85,7 +146,9 @@ T& Array<T, N>::at(std::size_t pos) &
 template <typename T, std::size_t N>
 T Array<T, N>::at(std::size_t pos) &&
 {
-    if(pos >= m_length) throw std::out_of_range("Cannot value at out of range position");
+    if(pos >= m_length) throw std::out_of_range(
+        "Cannot access value at out of range position"
+    );
     return m_data[pos];
 }
 
