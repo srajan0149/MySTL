@@ -10,7 +10,7 @@ Implementing data structures which can be accessed sequentially
 
 | Name of container | Short description | Status |
 | --- | --- | --- |
-| `array` | fixed size continguous array | pending |
+| `array` | fixed size continguous array | started |
 | `deque` | double-ended queue | pending |
 | `forward_list` | singly-linked list | pending |
 | `list` | doubly-linked list | pending |
