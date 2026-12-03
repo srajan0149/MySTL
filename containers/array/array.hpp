@@ -5,80 +5,88 @@
 #include <cerrno>
 #include <stdexcept>
 
+#include "../../algorithms/algorithms.hpp"
 
-template <typename T, std::size_t N>
-class Array
+using namespace mystl;
+
+
+namespace mystl
 {
-private:
-    // In array, capacity and length are same
-    // std::size_t m_capacity;
-    std::size_t m_length;
-    std::size_t m_size;           // size of object data (capacity) in bytes
+    template <typename T, std::size_t N>
+    class Array
+    {
+    private:
+        // In array, capacity and length are same
+        // std::size_t m_capacity;
+        std::size_t m_length = 0;
+        std::size_t m_size = 0;           // size of object data (capacity) in bytes
 
-    T* m_data;
+        T* m_data = NULL;
 
-public:
-    // Default Constructor
-    Array();
+    public:
+        // Default Constructor
+        Array();
 
-    // Copy Constructor
-    Array(Array<T, N>& other);
+        // Copy Constructor
+        Array(Array<T, N>& other);
 
-    // Destructor
-    ~Array();
+        // Destructor
+        ~Array();
 
-    /*
-     * Costexpr Getters
-     */
-    constexpr std::size_t capacity(){ return m_length ; }
-    constexpr std::size_t data(){ return m_data; }
-    constexpr std::size_t length(){ return m_length; }
-    constexpr std::size_t size(){ return m_size; }
+        /*
+         * Costexpr Getters
+         */
+        constexpr std::size_t capacity(){ return m_length ; }
+        constexpr std::size_t data(){ return m_data; }
+        constexpr std::size_t length(){ return m_length; }
+        constexpr std::size_t size(){ return m_size; }
 
-    /*
-     * Operator overloads
-     */
-    Array<T, N>& operator= (T data[]) &;
-    Array<T, N>& operator= (Array<T, N>& other) &;
+        /*
+         * Operator overloads
+         */
+        Array<T, N>& operator= (T data[]) &;
+        Array<T, N>& operator= (Array<T, N>& other) &;
 
-    T& operator[] (std::size_t pos) &;
-    T operator[] (std::size_t pos) &&;
+        T& operator[] (std::size_t pos) &;
+        T operator[] (std::size_t pos) &&;
 
-    // Non-member functions for operator overloads
-    friend bool operator== (Array<T, N>& lhs, Array<T, N>& rhs);
-    friend bool operator!= (Array<T, N>& lhs, Array<T, N>& rhs);
-    friend bool operator< (Array<T, N>& lhs, Array<T, N>& rhs);
-    friend bool operator<= (Array<T, N>& lhs, Array<T, N>& rhs);
-    friend bool operator>= (Array<T, N>& lhs, Array<T, N>& rhs);
+        // Non-member functions for operator overloads
+        friend bool operator== (Array<T, N>& lhs, Array<T, N>& rhs);
+        friend bool operator!= (Array<T, N>& lhs, Array<T, N>& rhs);
+        friend bool operator< (Array<T, N>& lhs, Array<T, N>& rhs);
+        friend bool operator<= (Array<T, N>& lhs, Array<T, N>& rhs);
+        friend bool operator>= (Array<T, N>& lhs, Array<T, N>& rhs);
 
-    /*
-     * Member functions
-     */
-    T& at(std::size_t pos) &;
-    T at(std::size_t pos) &&;
+        /*
+         * Member functions
+         */
+        T& at(std::size_t pos) &;
+        T at(std::size_t pos) &&;
 
-    T& front() &;
-    T front() &&;
+        T& front() &;
+        T front() &&;
 
-    T& back() &;
-    T back() &&;
+        T& back() &;
+        T back() &&;
 
-    T* begin();
-    T* end();
+        T* begin();
+        T* end();
 
-    bool empty();
+        bool empty();
 
-    void fill(T value);
+        void fill(const T& value);
 
-    void swap(Array<T, N>& other);
-};
+        void swap(Array<T, N>& other);
+    };
+}
+
 
 
 // Default Constructor
 template <typename T, std::size_t N>
 Array<T, N>::Array()
 {
-    if(!N) throw "Invalid value of array length";
+    if(!N) return;
 
     std::size_t size = sizeof(T) * N;
     T* data = (T*) malloc(size);
@@ -94,7 +102,7 @@ Array<T, N>::Array()
 template <typename T, std::size_t N>
 Array<T, N>::Array(Array<T, N>& other)
 {
-    if(!N) throw "Invalid value of array length";
+    if(!N) return;
 
     std::size_t size = sizeof(T) * N;
     T* data = (T*) malloc(size);
@@ -174,14 +182,41 @@ bool operator== (Array<T, N> lhs, Array<T, N> rhs)
 template <typename T, std::size_t N>
 bool operator!= (Array<T, N> lhs, Array<T, N> rhs)
 {
-    for(int i = 0; i < N; i++){
-        if(lhs.m_data[i] != rhs.m_data[i]) return true;
-    }
-
-    return false;
+    return !operator== (lhs, rhs);
 }
 
 
+template <typename T, std::size_t N>
+bool operator< (Array<T, N> lhs, Array<T, N> rhs)
+{
+    return lexicographical_compare(lhs.begin(), lhs.end(), rhs.begin(), rhs.end());
+}
+
+
+template <typename T, std::size_t N>
+bool operator<= (Array<T, N> lhs, Array<T, N> rhs)
+{
+    return !lexicographical_compare(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
+}
+
+
+template <typename T, std::size_t N>
+bool operator> (Array<T, N> lhs, Array<T, N> rhs)
+{
+    return lexicographical_compare(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
+}
+
+
+template <typename T, std::size_t N>
+bool operator>= (Array<T, N> lhs, Array<T, N> rhs)
+{
+    return !lexicographical_compare(lhs.begin(), lhs.end(), rhs.begin(), rhs.end());
+}
+
+
+/*
+ * Member functions
+ */
 template <typename T, std::size_t N>
 T& Array<T, N>::at(std::size_t pos) &
 {
@@ -190,7 +225,6 @@ T& Array<T, N>::at(std::size_t pos) &
     );
     return m_data[pos];
 }
-
 
 template <typename T, std::size_t N>
 T Array<T, N>::at(std::size_t pos) &&
@@ -202,3 +236,65 @@ T Array<T, N>::at(std::size_t pos) &&
 }
 
 #endif
+
+
+template <typename T, std::size_t N>
+T& Array<T, N>::front() &
+{
+    return m_data[0];
+}
+
+template <typename T, std::size_t N>
+T Array<T, N>::front() &&
+{
+    return m_data[0];
+}
+
+
+template <typename T, std::size_t N>
+T& Array<T, N>::back() &
+{
+    return m_data[m_length - 1];
+}
+
+template <typename T, std::size_t N>
+T Array<T, N>::back() &&
+{
+    return m_data[m_length - 1];
+}
+
+
+template <typename T, std::size_t N>
+T* Array<T, N>::begin()
+{
+    return m_data;
+}
+
+
+template <typename T, std::size_t N>
+T* Array<T, N>::end()
+{
+    return m_data + N;
+}
+
+
+template <typename T, std::size_t N>
+bool Array<T, N>::empty(){
+    return !N;
+}
+
+
+
+template <typename T, std::size_t N>
+void Array<T, N>::fill(const T& value){
+    for(int i = 0; i < N; i++) m_data[i] = value;
+}
+
+
+template <typename T, std::size_t N>
+void Array<T, N>::swap(Array<T, N>& other)
+{
+    T* temp = other.m_data;
+    other.m_data = m_data;
+    m_data = temp;
+}
