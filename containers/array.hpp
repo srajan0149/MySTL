@@ -33,6 +33,8 @@ namespace mystl
         // Destructor
         ~Array();
 
+        class iterator;
+
         /*
          * Costexpr Getters
          */
@@ -79,14 +81,15 @@ namespace mystl
         T& back() &;
         T back() &&;
 
-        T* begin();
-        T* end();
+        Array<T,N>::iterator begin();
+        Array<T,N>::iterator end();
 
         bool empty();
 
         void fill(const T& value);
 
         void swap(Array<T, N>& other);
+
     };
 }
 
@@ -275,16 +278,16 @@ T Array<T, N>::back() &&
 
 
 template <typename T, std::size_t N>
-T* Array<T, N>::begin()
+typename Array<T, N>::iterator Array<T, N>::begin()
 {
-    return m_data;
+    return Array<T, N>::iterator(this);
 }
 
 
 template <typename T, std::size_t N>
-T* Array<T, N>::end()
+typename Array<T, N>::iterator Array<T, N>::end()
 {
-    return m_data + N;
+    return Array<T, N>::iterator(this) + N;
 }
 
 
@@ -308,3 +311,65 @@ void Array<T, N>::swap(Array<T, N>& other)
     other.m_data = m_data;
     m_data = temp;
 }
+
+
+template <typename T, std::size_t N>
+class Array<T, N>::iterator
+{
+private:
+    T* ptr;
+
+public:
+    iterator() { ptr = 0; }
+    iterator(iterator& it) { ptr = it.ptr; }
+    iterator(Array<T, N>& arr) { ptr = arr.m_data; }
+
+    T& operator* () & { return *ptr; }
+    T operator* () && { return *ptr; }
+
+    iterator& operator++ ()
+    {
+        ptr++;
+        return *this;
+    }
+    iterator operator++ (int)
+    {
+        iterator it(*this);
+        ptr++;
+        return it;
+    }
+
+    iterator& operator-- () { ptr--; return *this; }
+    iterator operator-- (int)
+    {
+        iterator it(*this);
+        ptr--;
+        return it;
+    }
+
+    friend iterator& operator== (iterator& lhs, iterator& rhs)
+    {
+        return lhs.ptr == rhs.ptr;
+    }
+
+    friend iterator& operator!= (iterator& lhs, iterator& rhs)
+    {
+        return !operator== (lhs, rhs);
+    }
+
+    template <typename Int>
+    friend iterator& operator+ (iterator& _it, Int n)
+    {
+        iterator it(_it);
+        it.ptr += n;
+        return it;
+    }
+
+    template <typename Int>
+    friend iterator& operator- (iterator& _it, Int n)
+    {
+        iterator it(_it);
+        it.ptr -= n;
+        return it;
+    }
+};
