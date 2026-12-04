@@ -280,14 +280,14 @@ T Array<T, N>::back() &&
 template <typename T, std::size_t N>
 typename Array<T, N>::iterator Array<T, N>::begin()
 {
-    return Array<T, N>::iterator(this);
+    return Array<T, N>::iterator(*this);
 }
 
 
 template <typename T, std::size_t N>
 typename Array<T, N>::iterator Array<T, N>::end()
 {
-    return Array<T, N>::iterator(this) + N;
+    return Array<T, N>::iterator(*this) + N;
 }
 
 
@@ -321,7 +321,7 @@ private:
 
 public:
     iterator() { ptr = 0; }
-    iterator(iterator& it) { ptr = it.ptr; }
+    iterator(const iterator& it) { ptr = it.ptr; }
     iterator(Array<T, N>& arr) { ptr = arr.m_data; }
 
     T& operator* () & { return *ptr; }
@@ -347,18 +347,18 @@ public:
         return it;
     }
 
-    friend iterator& operator== (iterator& lhs, iterator& rhs)
+    friend bool operator== (const iterator& lhs, const iterator& rhs)
     {
         return lhs.ptr == rhs.ptr;
     }
 
-    friend iterator& operator!= (iterator& lhs, iterator& rhs)
+    friend bool operator!= (const iterator& lhs, const iterator& rhs)
     {
         return !operator== (lhs, rhs);
     }
 
     template <typename Int>
-    friend iterator& operator+ (iterator& _it, Int n)
+    friend iterator operator+ (const iterator& _it, Int n)
     {
         iterator it(_it);
         it.ptr += n;
@@ -366,7 +366,7 @@ public:
     }
 
     template <typename Int>
-    friend iterator& operator- (iterator& _it, Int n)
+    friend iterator operator- (const iterator& _it, Int n)
     {
         iterator it(_it);
         it.ptr -= n;
