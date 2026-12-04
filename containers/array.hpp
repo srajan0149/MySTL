@@ -5,7 +5,7 @@
 #include <cerrno>
 #include <stdexcept>
 
-#include "../../algorithms/algorithms.hpp"
+#include "../algorithms/algorithms.hpp"
 
 using namespace mystl;
 
@@ -50,12 +50,22 @@ namespace mystl
         T& operator[] (std::size_t pos) &;
         T operator[] (std::size_t pos) &&;
 
-        // Non-member functions for operator overloads
-        friend bool operator== (Array<T, N>& lhs, Array<T, N>& rhs);
-        friend bool operator!= (Array<T, N>& lhs, Array<T, N>& rhs);
-        friend bool operator< (Array<T, N>& lhs, Array<T, N>& rhs);
-        friend bool operator<= (Array<T, N>& lhs, Array<T, N>& rhs);
-        friend bool operator>= (Array<T, N>& lhs, Array<T, N>& rhs);
+        // Non-member functions for operator overload
+        template <typename _T, std::size_t _N>
+        friend bool operator== (Array<_T, _N>& lhs, Array<_T, _N>& rhs);
+
+        template <typename _T, std::size_t _N>
+        friend bool operator!= (Array<_T, _N>& lhs, Array<_T, _N>& rhs);
+
+        template <typename _T, std::size_t _N>
+        friend bool operator< (Array<_T, _N>& lhs, Array<_T, _N>& rhs);
+
+        template <typename _T, std::size_t _N>
+        friend bool operator<= (Array<_T, _N>& lhs, Array<_T, _N>& rhs);
+
+        template <typename _T, std::size_t _N>
+        friend bool operator>= (Array<_T, _N>& lhs, Array<_T, _N>& rhs);
+
 
         /*
          * Member functions
