@@ -6,7 +6,7 @@ I am a believer that almost every choice a programmer makes in a program is
 caused by multiple factors and comments do not honestly credit those factors,
 and neither they should. Comments are for explaining how things work not why
 they are there in the first place. Not every design choice needs to be 
-documented unless it is met with a constraint. I am just babbering some cool
+documented unless it is met with a constraint. I am just blabbering some cool
 words at this point. You can think this md file as a journal of a 
 (old-fashioned) programmer.
 
@@ -67,7 +67,12 @@ location to another. But still its pretty cool concept.
 
 Then there was this thing:
 ```cpp
-friend bool operator== (Array<_T, _N>& lhs, Array<_T, _N>& rhs);
+template <typename T, std::size_t N>
+class Array{
+    // Other definitions and declarations
+    friend bool operator== (Array<T, N>& lhs, Array<T, N>& rhs);
+    // Some more definitions and declarations
+}
 ```
 Is there any issue with this? I didn't thought so. But apparantly we get an
 "friend operator declaration non-template function warning" from compiler. I 
