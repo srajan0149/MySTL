@@ -39,10 +39,10 @@ namespace mystl
         /*
          * Costexpr Getters
          */
-        constexpr std::size_t capacity(){ return m_length ; }
-        constexpr std::size_t data(){ return m_data; }
-        constexpr std::size_t length(){ return m_length; }
-        constexpr std::size_t size(){ return m_size; }
+        constexpr std::size_t capacity() const { return m_length ; }
+        constexpr T* data() const { return m_data; }
+        constexpr std::size_t length() const { return m_length; }
+        constexpr std::size_t size() const { return m_size; }
 
         /*
          * Operator overloads
@@ -323,7 +323,10 @@ public:
     // Constructors
     iterator(){}
 
-    // Constructor taking array for instantiation
+    // Constructor taking array data pointer for initialisation
+    iterator(T* ptr) { m_ptr = ptr; }
+
+    // Constructor taking array for initialisation
     iterator(const Array<T, N>& arr){ m_ptr = arr.data(); }
 
     // Copy constructor
@@ -339,12 +342,12 @@ public:
     template <typename Int>
     T operator[] (Int n) const && { return m_ptr[n]; }
 
-    friend bool operator== (const iterator it1, const iterator it2)
+    friend bool operator== (const iterator& it1, const iterator& it2)
     {
         return it1.m_ptr == it2.m_ptr;
     }
 
-    friend bool operator< (const iterator it1, const iterator it2)
+    friend bool operator< (const iterator& it1, const iterator& it2)
     {
         return it1.m_ptr < it2.m_ptr;
     }
@@ -358,11 +361,17 @@ public:
     iterator operator-- (int) { iterator tmp(*this); m_ptr--; return tmp; }
 
     template <typename Int>
-    friend iterator operator+ (iterator& it, Int n) { return it.ptr() + n; }
+    friend iterator operator+ (const iterator& it, Int n)
+    {
+        return it.ptr() + n;
+    }
     template <typename Int>
-    friend iterator operator+ (Int n, iterator& it) { return it.ptr() + n; }
+    friend iterator operator+ (Int n, const iterator& it)
+    {
+        return it.ptr() + n;
+    }
 
-    friend iterator operator- (iterator& it1, iterator& it2)
+    friend iterator operator- (const iterator& it1, const iterator& it2)
     {
         return it1.ptr() - it2.ptr();
     }
@@ -381,5 +390,5 @@ public:
         return it;
     }
 
-    T* ptr() const { return m_ptr; }
+    constexpr T* ptr() const { return m_ptr; }
 };
