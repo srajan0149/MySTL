@@ -34,6 +34,7 @@ namespace mystl
         ~Array();
 
         class iterator;
+        class const_iterator;
 
         /*
          * Costexpr Getters
@@ -290,7 +291,6 @@ typename Array<T, N>::iterator Array<T, N>::end()
     return Array<T, N>::iterator(*this) + N;
 }
 
-
 template <typename T, std::size_t N>
 bool Array<T, N>::empty(){
     return !N;
@@ -312,64 +312,74 @@ void Array<T, N>::swap(Array<T, N>& other)
     m_data = temp;
 }
 
-
+// Category: Contiguous iterator
 template <typename T, std::size_t N>
 class Array<T, N>::iterator
 {
 private:
-    T* ptr;
+    T* m_ptr = NULL;
 
 public:
-    iterator() { ptr = 0; }
-    iterator(const iterator& it) { ptr = it.ptr; }
-    iterator(Array<T, N>& arr) { ptr = arr.m_data; }
+    // Constructors
+    iterator(){}
 
-    T& operator* () & { return *ptr; }
-    T operator* () && { return *ptr; }
+    // Constructor taking array for instantiation
+    iterator(const Array<T, N>& arr){ m_ptr = arr.data(); }
 
-    iterator& operator++ ()
-    {
-        ptr++;
-        return *this;
-    }
-    iterator operator++ (int)
-    {
-        iterator it(*this);
-        ptr++;
-        return it;
-    }
+    // Copy constructor
+    iterator(const Array<T, N>::iterator& it){ m_ptr = it.ptr(); }
 
-    iterator& operator-- () { ptr--; return *this; }
-    iterator operator-- (int)
+    iterator& operator= (const iterator& it){ m_ptr = it.ptr(); }
+
+    T& operator* () const & { return *m_ptr; }
+    T operator* () const && { return *m_ptr; }
+
+    template <typename Int>
+    T& operator[] (Int n) const & { return m_ptr[n]; }
+    template <typename Int>
+    T operator[] (Int n) const && { return m_ptr[n]; }
+
+    friend bool operator== (const iterator it1, const iterator it2)
     {
-        iterator it(*this);
-        ptr--;
-        return it;
+        return it1.m_ptr == it2.m_ptr;
     }
 
-    friend bool operator== (const iterator& lhs, const iterator& rhs)
+    friend bool operator< (const iterator it1, const iterator it2)
     {
-        return lhs.ptr == rhs.ptr;
+        return it1.m_ptr < it2.m_ptr;
     }
 
-    friend bool operator!= (const iterator& lhs, const iterator& rhs)
+    // I believe C++11 compiler can generate other relational operators
+
+    iterator& operator++ () { m_ptr++; return *this; }
+    iterator operator++ (int) { iterator tmp(*this); m_ptr++; return tmp; }
+
+    iterator& operator-- () { m_ptr--; return *this; }
+    iterator operator-- (int) { iterator tmp(*this); m_ptr--; return tmp; }
+
+    template <typename Int>
+    friend iterator operator+ (iterator& it, Int n) { return it.ptr() + n; }
+    template <typename Int>
+    friend iterator operator+ (Int n, iterator& it) { return it.ptr() + n; }
+
+    friend iterator operator- (iterator& it1, iterator& it2)
     {
-        return !operator== (lhs, rhs);
+        return it1.ptr() - it2.ptr();
     }
 
     template <typename Int>
-    friend iterator operator+ (const iterator& _it, Int n)
+    friend iterator& operator+= (iterator& it, Int n)
     {
-        iterator it(_it);
-        it.ptr += n;
+        it.m_ptr += n;
         return it;
     }
 
     template <typename Int>
-    friend iterator operator- (const iterator& _it, Int n)
+    friend iterator& operator-= (iterator& it, Int n)
     {
-        iterator it(_it);
-        it.ptr -= n;
+        it.m_ptr -= n;
         return it;
     }
+
+    T* ptr() const { return m_ptr; }
 };
