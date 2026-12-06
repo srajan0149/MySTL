@@ -33,8 +33,9 @@ learn how these data structures are generally implemented using abstract or
 pseudocodes and then go on to implement them on my own. I will also check what
 members and non-member functions they implement from 
 [cplusplus.com](https://cplusplus.com/) and 
-[cppreference.com](https://cppreference.com/) so that I can provide those interfaces. But I will 
-also leave out redundant stuff like aliasing `cbegin` to `begin`.
+[cppreference.com](https://cppreference.com/) so that I can provide those 
+interfaces. ~~But I will also leave out redundant stuff like aliasing `cbegin` 
+to `begin`.~~ (Check PS at Iterators section)
 
 That was my road map.
 
@@ -113,3 +114,10 @@ thats it.
 I need a deeper into C++ iterator classes before I go on implementing them and
 other containers, so I found another CppCon video by the same person as the
 last video - [Back to Basics: Iterators in C++ - Nicolai Josuttis - CppCon 2023](https://youtu.be/26aW6aBVpk0)
+
+PS: The iterator youtube video was absolutely amazing and clarified a lot of 
+things. I came to know that `begin()` and `cbegin()` have different use cases. 
+`cbegin()` returns a `const_iterator` so that the underlying value can not be 
+modified while iterating. And earlier there used to be iterator base class 
+which was used to derive iterators for different containers, nowadays the 
+iterator base class is for pure abstraction and [everything that behaves like an iterator is an iterator](https://youtu.be/26aW6aBVpk0?t=1950)
