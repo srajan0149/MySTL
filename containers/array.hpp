@@ -343,7 +343,7 @@ void Array<T, N>::swap(Array<T, N>& other)
 template <typename T, std::size_t N>
 class Array<T, N>::iterator
 {
-private:
+protected:
     T* m_ptr = NULL;
 
 public:
@@ -418,4 +418,19 @@ public:
     }
 
     constexpr T* ptr() const { return m_ptr; }
+};
+
+
+// Category: Contiguous iterator
+template <typename T, std::size_t N>
+class Array<T, N>::const_iterator: public Array<T, N>::iterator
+{
+public:
+    const T& operator* () const & { return *this->m_ptr; }
+    const T operator* () const && { return *this->m_ptr; }
+
+    template <typename Int>
+    const T& operator[] (Int n) const & { return *this->m_ptr[n]; }
+    template <typename Int>
+    const T operator[] (Int n) const && { return *this->m_ptr[n]; }
 };
