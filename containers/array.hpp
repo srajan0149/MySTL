@@ -27,6 +27,9 @@ namespace mystl
         // Default Constructor
         Array();
 
+        // Constructor using initializer_list
+        Array(std::initializer_list<T> data);
+
         // Copy Constructor
         Array(Array<T, N>& other);
 
@@ -47,7 +50,7 @@ namespace mystl
         /*
          * Operator overloads
          */
-        Array<T, N>& operator= (T data[]) &;
+        Array<T, N>& operator= (std::initializer_list<T>) &;
         Array<T, N>& operator= (Array<T, N>& other) &;
 
         T& operator[] (std::size_t pos) &;
@@ -111,6 +114,30 @@ Array<T, N>::Array()
     m_size = size;
 }
 
+// Constructor using initializer_list
+template <typename T, std::size_t N>
+Array<T, N>::Array(std::initializer_list<T> ilist)
+{
+    if(!N) return;
+
+    std::size_t size = sizeof(T) * N;
+    T* data = (T*) malloc(size);
+    if(!data) throw ENOMEM;
+
+    int i = 0;
+    for(
+        typename std::initializer_list<T>::iterator it = ilist.begin();
+        it != ilist.end() && i < N;
+        it++, i++
+    ){
+        data[i] = *it;
+    }
+
+    m_data = data;
+    m_length = N;
+    m_size = size;
+}
+
 
 // Copy Constructor
 template <typename T, std::size_t N>
@@ -144,18 +171,18 @@ Array<T, N>::~Array()
  * Operator overloads
  */
 template<typename T, std::size_t N>
-Array<T, N>& Array<T, N>::operator= (T data[]) &
+Array<T, N>& Array<T, N>::operator= (std::initializer_list<T> ilist) &
 {
-    int length = 0;
-    for(T value: data){
-        length++;
-        if(length > m_length) throw "Excess elements in initialiser";
-        m_data[length - 1] = value;
+    int i = 0;
+    for(
+        typename std::initializer_list<T>::iterator it = ilist.begin();
+        it != ilist.end() && i < N;
+        it++, i++
+    ){
+        m_data[i] = *it;
     }
-
     return *this;
 }
-
 
 template<typename T, std::size_t N>
 Array<T, N>& Array<T, N>::operator= (Array<T, N>& other) &
