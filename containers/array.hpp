@@ -37,7 +37,6 @@ namespace mystl
         ~Array();
 
         class iterator;
-        class const_iterator;
 
         /*
          * Costexpr Getters
@@ -343,7 +342,7 @@ void Array<T, N>::swap(Array<T, N>& other)
 template <typename T, std::size_t N>
 class Array<T, N>::iterator
 {
-protected:
+private:
     T* m_ptr = NULL;
 
 public:
@@ -351,6 +350,7 @@ public:
     iterator(){}
 
     // Constructor taking array data pointer for initialisation
+    // Why do I have this constructor??
     iterator(T* ptr) { m_ptr = ptr; }
 
     // Constructor taking array for initialisation
@@ -421,16 +421,12 @@ public:
 };
 
 
-// Category: Contiguous iterator
-template <typename T, std::size_t N>
-class Array<T, N>::const_iterator: public Array<T, N>::iterator
-{
-public:
-    const T& operator* () const & { return *this->m_ptr; }
-    const T operator* () const && { return *this->m_ptr; }
-
-    template <typename Int>
-    const T& operator[] (Int n) const & { return *this->m_ptr[n]; }
-    template <typename Int>
-    const T operator[] (Int n) const && { return *this->m_ptr[n]; }
-};
+/*
+ * I checked out the preferred way of implementing const_iteratoss at
+ * https://cplusplus.com/forum/beginner/259040/
+ * and
+ * https://quuxplusone.github.io/blog/2018/12/01/const-iterator-antipatterns/
+ * but its complicated. I have not reached the level of comfortabl-ity with
+ * C++ complex features and technicalities. So I will skip other iterator
+ * implementations for now.
+ */
