@@ -373,6 +373,10 @@ public:
     {
         return it1.m_ptr == it2.m_ptr;
     }
+    friend bool operator!= (const iterator& it1, const iterator& it2)
+    {
+        return it1.m_ptr != it2.m_ptr;
+    }
 
     friend bool operator< (const iterator& it1, const iterator& it2)
     {

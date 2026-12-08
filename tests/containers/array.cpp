@@ -68,7 +68,7 @@ bool test4()
 
 
 /*
- * In std:;array, all three of the following things cause zeroing out all
+ * In std::array, all three of the following things cause zeroing out all
  * other remaining elements
  * - instantiation with initialiser list of smaller length
  * - initialisation with initialiser list of smaller length
@@ -90,6 +90,22 @@ bool test5()
     int i = 0;
     for(int value : stdarr){
         if(value != arr[i++]) return false;
+    }
+
+    return true;
+}
+
+
+bool test6(){
+    char label[] = "Iterator using range based for loop";
+    std::cout << label;
+
+    std::array<double, 4> stdarr = {1, 3.4, 2, 5.7809};
+    mystl::Array<double, 4> arr = {1, 3.4, 2, 5.7809};
+
+    int i = 0;
+    for(double value: arr){
+       if(value != stdarr[i++]) return false;
     }
 
     return true;
