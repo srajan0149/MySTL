@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+CXX = "g++"
+
 MAIN_F = """
 int main()
 {
@@ -23,6 +25,10 @@ int main()
 
 def main():
     arg = sys.argv[-1]
+
+    if(not arg.endswith(".cpp")):
+        print(f"{arg} is not a .cpp file. Exiting")
+        sys.exit(-1)
 
     if(not Path(arg).exists()):
         print(f"{arg} does not exist")
@@ -44,7 +50,13 @@ def main():
     with open(file_name, 'w') as fd:
         fd.write(main_f)
 
-    subprocess.run(["g++", file_name], check = True)
+    compile_cmd = CXX + " " + file_name
+    print(compile_cmd)
+    print('-'*80)
+    subprocess.run(compile_cmd.split(), check = True)
+
+    print("./a.out")
+    print('-'*80)
     subprocess.run(["./a.out"], check = True)
 
 
