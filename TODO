@@ -1,3 +1,0 @@
-default operator overloads are C++20 extensions, so write all operator overloads
-confirm what all things to test in containers
-complete const_iterator, reverse_iterator, const_reverse_iterator in array
