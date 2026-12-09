@@ -382,8 +382,20 @@ public:
     {
         return it1.m_ptr < it2.m_ptr;
     }
+    friend bool operator<= (const iterator& it1, const iterator& it2)
+    {
+        return it1.m_ptr <= it2.m_ptr;
+    }
 
-    // I believe C++11 compiler can generate other relational operators
+    friend bool operator> (const iterator& it1, const iterator& it2)
+    {
+        return it1.m_ptr > it2.m_ptr;
+    }
+    friend bool operator>= (const iterator& it1, const iterator& it2)
+    {
+        return it1.m_ptr >= it2.m_ptr;
+    }
+
 
     iterator& operator++ () { m_ptr++; return *this; }
     iterator operator++ (int) { iterator tmp(*this); m_ptr++; return tmp; }
