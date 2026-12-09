@@ -1,4 +1,5 @@
 /*
+ * This was valid before I replaced malloc/free with new/delete
  * Exeriment:
  * What happens if I zero out the memory which actually holds vector
  * objeects ? Does it destructs those vectors or leak memory?

@@ -1,4 +1,4 @@
-- [ ] use new and delete instead of malloc and free
+- [x] use new and delete instead of malloc and free
 - [ ] confirm what all things to test in containers
 - [ ] complete const_iterator, reverse_iterator, const_reverse_iterator in array
 - [ ] implement vector

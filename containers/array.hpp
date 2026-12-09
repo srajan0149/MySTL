@@ -2,7 +2,7 @@
 #define MYSTL_ARRAY_H
 
 #include <cstdlib>
-#include <cerrno>
+#include <cstring>
 #include <stdexcept>
 
 #include "../algorithms/algorithms.hpp"
@@ -21,7 +21,7 @@ namespace mystl
         std::size_t m_length = 0;
         std::size_t m_size = 0;           // size of object data (capacity) in bytes
 
-        T* m_data = NULL;
+        T* m_data = nullptr;
 
     public:
         // Default Constructor
@@ -104,13 +104,9 @@ Array<T, N>::Array()
 {
     if(!N) return;
 
-    std::size_t size = sizeof(T) * N;
-    T* data = (T*) malloc(size);
-    if(!data) throw ENOMEM;
-
-    m_data = data;
+    m_data = new T[N];
     m_length = N;
-    m_size = size;
+    m_size = sizeof(T) * N;
 }
 
 // Constructor using initializer_list
@@ -119,22 +115,18 @@ Array<T, N>::Array(std::initializer_list<T> ilist)
 {
     if(!N) return;
 
-    std::size_t size = sizeof(T) * N;
-    T* data = (T*) malloc(size);
-    if(!data) throw ENOMEM;
+    delete[] m_data;
+
+    m_data = new T[N];
+    m_length = N;
+    m_size = sizeof(T) * N;
 
     int i = 0;
     for(
-        typename std::initializer_list<T>::iterator it = ilist.begin();
+        typename std::initializer_list<T>::const_iterator it = ilist.begin();
         it != ilist.end() && i < N;
         it++, i++
-    ){
-        data[i] = *it;
-    }
-
-    m_data = data;
-    m_length = N;
-    m_size = size;
+    ) m_data[i] = *it;
 }
 
 
@@ -143,18 +135,13 @@ template <typename T, std::size_t N>
 Array<T, N>::Array(Array<T, N>& other)
 {
     if(!N) return;
+    delete[] m_data;
 
-    std::size_t size = sizeof(T) * N;
-    T* data = (T*) malloc(size);
-    if(!data) throw ENOMEM;
-
-    for(int i = 0; i < N; i++){
-        data[i] = other.m_data[i];
-    }
-
-    m_data = data;
+    m_data = new T[N];
     m_length = N;
-    m_size = size;
+    m_size = sizeof(T) * N;
+
+    for(int i = 0; i < N; i++) m_data[i] = other[i];
 }
 
 
@@ -162,7 +149,7 @@ Array<T, N>::Array(Array<T, N>& other)
 template <typename T, std::size_t N>
 Array<T, N>::~Array()
 {
-    if(m_data) free(m_data);
+    delete[] m_data;
 }
 
 
