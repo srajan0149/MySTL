@@ -41,10 +41,10 @@ namespace mystl
         /*
          * Costexpr Getters
          */
-        constexpr std::size_t capacity() const { return m_length ; }
-        constexpr T* data() const { return m_data; }
-        constexpr std::size_t length() const { return m_length; }
-        constexpr std::size_t size() const { return m_size; }
+        std::size_t capacity() const { return m_length ; }
+        T* data() const { return m_data; }
+        std::size_t length() const { return m_length; }
+        std::size_t size() const { return m_size; }
 
         /*
          * Operator overloads
@@ -421,7 +421,7 @@ public:
         return it;
     }
 
-    constexpr T* ptr() const { return m_ptr; }
+    T* ptr() const { return m_ptr; }
 };
 
 
