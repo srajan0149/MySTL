@@ -8,7 +8,7 @@
 #include <iostream>
 #include <array>
 
-#include "../../containers/array.hpp"
+#include "../../containers/array/array.hpp"
 
 
 int main(){
