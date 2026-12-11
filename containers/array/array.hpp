@@ -33,6 +33,9 @@ namespace mystl
         ~Array();
 
         class iterator;
+        class const_iterator;
+        class reverse_iterator;
+        class const_reverse_iterator;
 
         /*
          * Costexpr Getters
