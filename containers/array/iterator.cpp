@@ -29,6 +29,8 @@ public:
     // Constructors
     iterator(){}
 
+    iterator(pointer ptr) { m_ptr = ptr; }
+
     // Constructor taking array for initialisation
     iterator(const container& arr){ m_ptr = arr.data(); }
 
@@ -148,6 +150,8 @@ public:
     // Constructors
     const_iterator(){}
 
+    const_iterator(pointer ptr) { m_ptr = ptr; }
+
     // Constructor taking array for initialisation
     const_iterator(const container& arr){ m_ptr = arr.data(); }
 
@@ -253,6 +257,8 @@ public:
     // Constructor
     reverse_iterator(){}
 
+    reverse_iterator(pointer ptr) { m_ptr = ptr; }
+
     // Constructor taking array for initialisation
     reverse_iterator(const container& arr){ m_ptr = arr.data() + N - 1; }
 
@@ -357,6 +363,8 @@ private:
 public:
     // Constructor
     const_reverse_iterator(){}
+
+    const_reverse_iterator(pointer ptr) { m_ptr = ptr; }
 
     // Constructor taking array for initialisation
     const_reverse_iterator(const container& arr){ m_ptr = arr.data() + N - 1; }
