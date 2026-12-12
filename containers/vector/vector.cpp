@@ -78,5 +78,50 @@ Vector<T>::Vector(initializer_list<value_type> ilist)
     m_size = sizeof(value_type) * index;
 }
 
+// Destructor
+template <typename T>
+Vector<T>::~Vector() { delete[] m_data; }
+
+
+/*
+ * Copy assignment operator
+ */
+template <typename T>
+Vector<T>& Vector<T>::operator= (const Vector& v)
+{
+    delete[] m_data;
+    Vector<T> temp(v);
+    return temp;
+}
+
+
+template <typename T>
+Vector<T>& Vector<T>::operator= (Vector&& v)
+{
+    delete[] m_data;
+    m_data = v.data();
+    m_capacity = v.capacity();
+    m_length = v.length();
+    m_size = v.size();
+    return *this;
+}
+
+
+template <typename T>
+Vector<T>& Vector<T>::operator= (initializer_list<value_type> ilist)
+{
+    delete[] m_data;
+    m_data = new value_type[ilist.size()];
+    typename initializer_list<value_type>::iterator it = ilist.begin();
+    typename initializer_list<value_type>::iterator end = ilist.end();
+    size_t index = 0;
+    while(it != end){
+        m_data[index++] = *it;
+    }
+    m_capacity = index;
+    m_length = index;
+    m_size = sizeof(value_type) * index;
+    return *this;
+}
 
 #endif
