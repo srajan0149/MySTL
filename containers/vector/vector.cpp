@@ -10,17 +10,20 @@ using std::initializer_list;
 
 using namespace mystl;
 
+
 /*
  * Constructors
  */
 template <typename T>
 Vector<T>::Vector(){};
 
+
 template <typename T>
 Vector<T>::Vector(size_t length)
 {
    m_length = length;
 }
+
 
 template <typename T>
 Vector<T>::Vector(size_t length, const value_type& value)
@@ -33,6 +36,7 @@ Vector<T>::Vector(size_t length, const value_type& value)
     m_capacity = m_length;
 }
 
+
 template <typename T>
 template <typename Iterator>
 Vector<T>::Vector(Iterator begin, Iterator end)
@@ -42,6 +46,7 @@ Vector<T>::Vector(Iterator begin, Iterator end)
     Iterator it = begin;
     while(it != end) emplace_back(*it++);
 }
+
 
 template <typename T>
 Vector<T>::Vector(const Vector& v)
@@ -54,6 +59,7 @@ Vector<T>::Vector(const Vector& v)
    m_size = v.size();
 }
 
+
 template <typename T>
 Vector<T>::Vector(Vector&& v)
 {
@@ -63,10 +69,12 @@ Vector<T>::Vector(Vector&& v)
     m_size = v.size();
 }
 
+
 template <typename T>
 Vector<T>::Vector(initializer_list<value_type> ilist)
 {
     m_data = new value_type[ilist.size()];
+    // I could use auto, but I dont want to
     typename initializer_list<value_type>::iterator it = ilist.begin();
     typename initializer_list<value_type>::iterator end = ilist.end();
     size_t index = 0;
@@ -77,6 +85,7 @@ Vector<T>::Vector(initializer_list<value_type> ilist)
     m_length = index;
     m_size = sizeof(value_type) * index;
 }
+
 
 // Destructor
 template <typename T>
@@ -123,5 +132,201 @@ Vector<T>& Vector<T>::operator= (initializer_list<value_type> ilist)
     m_size = sizeof(value_type) * index;
     return *this;
 }
+
+
+/*
+ * Iterators
+ */
+template <typename T>
+auto Vector<T>::begin() -> iterator
+{
+    // If I were to use
+    // return iterator(*this) + 0;
+    // what would I use where the data is not contiguous??
+    // Thats why I should use the iterator from pointer directly
+    return m_data;
+}
+
+
+template <typename T>
+auto Vector<T>::begin() const -> const_iterator
+{
+    return m_data;
+}
+
+
+template <typename T>
+auto Vector<T>::end() -> iterator
+{
+    return m_data + length();
+}
+
+
+template <typename T>
+auto Vector<T>::end() const -> const_iterator
+{
+    return m_data + length();
+}
+
+
+template <typename T>
+auto Vector<T>::rbegin() -> reverse_iterator
+{
+    return m_data + length() - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::rbegin() const -> const_reverse_iterator
+{
+    return m_data + length() - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::rend() -> reverse_iterator
+{
+    return m_data - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::rend() const -> const_reverse_iterator
+{
+    return m_data - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::cbegin() const -> const_iterator
+{
+    return m_data;
+}
+
+
+template <typename T>
+auto Vector<T>::cend() const -> const_iterator
+{
+    return m_data + length();
+}
+
+
+template <typename T>
+auto Vector<T>::crbegin() const -> const_reverse_iterator
+{
+    return m_data + length() - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::crend() const -> const_reverse_iterator
+{
+    return m_data - 1;
+}
+
+
+/*
+ * Capacity
+ */
+// I now understand the weight of convention
+// Convention says that size is length, but I dont want that
+// Still every time I type size I think of it as conventionally and have to
+// remind myself that this is not the same
+template <typename T>
+size_t Vector<T>::size() { return m_size; }
+
+
+template <typename T>
+size_t Vector<T>::length() { return m_length; }
+
+
+template <typename T>
+void Vector<T>::resize(size_t length)
+{
+}
+
+
+template <typename T>
+void Vector<T>::resize(size_t length, const_reference value)
+{
+}
+
+
+template <typename T>
+size_t Vector<T>::capacity() { return m_capacity; }
+
+
+template <typename T>
+bool Vector<T>::empty() { return !m_length; }
+
+
+template <typename T>
+void reserve(size_t capcity)
+{
+}
+
+
+template <typename T>
+void shrink_to_fit()
+{
+}
+
+
+/*
+ * Element access
+ */
+template <typename T>
+auto Vector<T>::operator[] (size_t index) -> reference
+{
+}
+
+
+template <typename T>
+auto Vector<T>::operator[] (size_t index) const -> const_reference
+{
+}
+
+
+template <typename T>
+auto Vector<T>::at(size_t index) -> reference
+{
+}
+
+
+template <typename T>
+auto Vector<T>::at(size_t index) const -> const_reference
+{
+}
+
+
+template <typename T>
+auto Vector<T>::front() -> reference { return *m_data; }
+
+
+template <typename T>
+auto Vector<T>::front() const -> const_reference { return *m_data; }
+
+
+template <typename T>
+auto Vector<T>::back() -> reference
+{
+    return m_data + m_length - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::back() const -> const_reference
+{
+    return m_data + m_length - 1;
+}
+
+
+template <typename T>
+auto Vector<T>::data() -> pointer { return m_data; }
+
+
+template <typename T>
+auto Vector<T>::data() const -> const_pointer { return m_data; }
+
 
 #endif
