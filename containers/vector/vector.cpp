@@ -329,4 +329,103 @@ template <typename T>
 auto Vector<T>::data() const -> const_pointer { return m_data; }
 
 
+/*
+ * Modifiers
+ */
+template <typename T>
+template <typename Iterator>
+void Vector<T>::assign(Iterator begin, Iterator end)
+{}
+
+
+template <typename T>
+void Vector<T>::assign(size_t length, const_reference value)
+{}
+
+
+template <typename T>
+void Vector<T>::assign(initializer_list<value_type> ilist)
+{}
+
+
+template <typename T>
+void Vector<T>::push_back(const_reference value){}
+
+
+template <typename T>
+void Vector<T>::push_back(value_type&& value){}
+
+
+template <typename T>
+void Vector<T>::pop_back(){}
+
+
+template <typename T>
+auto Vector<T>::insert(const_iterator position, const_reference value)
+-> iterator
+{}
+
+
+template <typename T>
+auto Vector<T>::insert(const_iterator position, value_type&& value)
+-> iterator
+{}
+
+
+template <typename T>
+auto Vector<T>::insert(
+    const_iterator position, size_t length, const_reference value
+) -> iterator
+{}
+
+
+
+template <typename T>
+template <typename Iterator>
+auto Vector<T>::insert(const_iterator position, Iterator begin, Iterator end)
+-> iterator
+{}
+
+
+template <typename T>
+auto Vector<T>::erase(const_iterator position) -> iterator {}
+
+
+template <typename T>
+auto Vector<T>::erase(const_iterator begin, const_iterator end) -> iterator {}
+
+
+template <typename T>
+void Vector<T>::swap(Vector& other){}
+
+
+template <typename T>
+void Vector<T>::clear() noexcept{}
+
+
+template <typename T>
+template <typename...Args>
+auto Vector<T>::emplace(const_iterator position, Args&&... args) -> iterator {}
+
+
+template <typename T>
+template <typename...Args>
+auto Vector<T>::emplace_back(Args&&... args) -> iterator {}
+
+
+template <typename T>
+bool operator==(const Vector<T>& lhs, const Vector<T>& rhs){}
+template <typename T>
+bool operator!=(const Vector<T>& lhs, const Vector<T>& rhs){}
+template <typename T>
+bool operator< (const Vector<T>& lhs, const Vector<T>& rhs){}
+template <typename T>
+bool operator<=(const Vector<T>& lhs, const Vector<T>& rhs){}
+template <typename T>
+bool operator> (const Vector<T>& lhs, const Vector<T>& rhs){}
+template <typename T>
+bool operator>=(const Vector<T>& lhs, const Vector<T>& rhs){}
+template <typename T>
+void swap(Vector<T>& v1, Vector<T>& v2){}
+
 #endif

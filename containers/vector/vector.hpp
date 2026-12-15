@@ -87,15 +87,15 @@ namespace mystl
         // Modifiers
         template <typename Iterator>
         void assign(Iterator begin, Iterator end);
-        void assign(size_t length, const value_type& value);
+        void assign(size_t length, const_reference value);
         void assign(initializer_list<value_type> ilist);
-        void push_back(const value_type& value);
+        void push_back(const_reference value);
         void push_back(value_type&& value);
         void pop_back();
-        iterator insert(const_iterator position, const value_type& value);
+        iterator insert(const_iterator position, const_reference value);
         iterator insert(const_iterator position, value_type&& value);
         iterator insert(
-            const_iterator position, size_t length, const value_type& value
+            const_iterator position, size_t length, const_reference value
         );
         template <typename Iterator>
         iterator insert(const_iterator position, Iterator begin, Iterator end);
