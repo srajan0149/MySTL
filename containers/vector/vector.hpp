@@ -24,8 +24,9 @@ namespace mystl
         class const_reverse_iterator;
 
     private:
+// finally found someone who agrees with me
+// https://www.learncpp.com/cpp-tutorial/introduction-to-containers-and-arrays/#:~:text=We%E2%80%99ll%20prefer%20the%20term%20%E2%80%9Clength%E2%80%9D%20when%20referring%20to%20the%20number%20of%20elements%20in%20a%20container%2C%20and%20use%20the%20term%20%E2%80%9Csize%E2%80%9D%20to%20refer%20to%20amount%20of%20storage%20required%20by%20an%20object.
         size_t m_length = 0;
-        size_t m_size = 0;
         size_t m_capacity = 0;
         pointer m_data = nullptr;
 
@@ -63,7 +64,6 @@ namespace mystl
         const_reverse_iterator crend() const;
 
         // Capacity
-        size_t size();
         size_t length();
         void resize(size_t length);
         void resize(size_t length, const value_type& value);
