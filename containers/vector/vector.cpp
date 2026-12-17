@@ -2,11 +2,14 @@
 #define MYSTL_VECTOR_CPP
 
 #include <initializer_list>
+#include <stdexcept>
+#include <utility>
 
 #include "vector.hpp"
 
 using std::size_t;
 using std::initializer_list;
+using std::move;
 
 using namespace mystl;
 
@@ -243,12 +246,34 @@ size_t Vector<T>::length() { return m_length; }
 template <typename T>
 void Vector<T>::resize(size_t length)
 {
+    if(length <= m_length)
+        for(int i = length; i < m_length; i++) m_data[i].~value_type();
+    else if(length > m_capacity){
+        m_capacity = smallestGreater2Power(length);
+        pointer data = new value_type[m_capacity];
+        for(int i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        delete[] m_data;
+        m_data = data;
+    }
+    m_length = length;
 }
 
 
 template <typename T>
 void Vector<T>::resize(size_t length, const_reference value)
 {
+    if(length <= m_length)
+        for(int i = length; i < m_length; i++) m_data[i].~value_type();
+    else if(length > m_capacity){
+        m_capacity = smallestGreater2Power(length);
+        pointer data = new value_type[m_capacity];
+        int i;
+        for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        for(; i < length; i++) data[i] = value;
+        delete[] m_data;
+        m_data = data;
+    }
+    m_length = length;
 }
 
 
@@ -261,14 +286,27 @@ bool Vector<T>::empty() { return !m_length; }
 
 
 template <typename T>
-void reserve(size_t capcity)
+void Vector<T>::reserve(size_t capacity)
 {
+    if(capacity <= m_capacity) return;
+    pointer data = new value_type[capacity];
+    for(int i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+    delete[] m_data;
+    m_data = data;
+    m_capacity = capacity;
 }
 
 
+// This does not using smallestGreater2Power
 template <typename T>
-void shrink_to_fit()
+void Vector<T>::shrink_to_fit()
 {
+    if(m_length == m_capacity) return;
+    pointer data = new value_type[m_length];
+    for(int i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+    delete[] m_data;
+    m_data = data;
+    m_capacity = m_length;
 }
 
 
@@ -278,24 +316,31 @@ void shrink_to_fit()
 template <typename T>
 auto Vector<T>::operator[] (size_t index) -> reference
 {
+    return m_data[index];
 }
 
 
 template <typename T>
 auto Vector<T>::operator[] (size_t index) const -> const_reference
 {
+    return m_data[index];
 }
 
 
 template <typename T>
 auto Vector<T>::at(size_t index) -> reference
 {
+    if(index >= m_length) throw std::out_of_range("Can not access element out of range");
+    return m_data[index];
 }
 
 
 template <typename T>
 auto Vector<T>::at(size_t index) const -> const_reference
 {
+    if(index >= m_length)
+        throw std::out_of_range("Can not access element out of range");
+    return m_data[index];
 }
 
 
@@ -335,29 +380,87 @@ auto Vector<T>::data() const -> const_pointer { return m_data; }
 template <typename T>
 template <typename Iterator>
 void Vector<T>::assign(Iterator begin, Iterator end)
-{}
+{
+    int i = 0;
+    Iterator it = begin;
+    for(; i < m_capacity && it != end; i++, it++) m_data[i] = *it;
+    while(it++ != end) push_back(*it);
+}
 
 
 template <typename T>
 void Vector<T>::assign(size_t length, const_reference value)
-{}
+{
+    if(length <= m_capacity){
+        int i;
+        for(i = 0; i < length; i++) m_data[i] = value;
+        for(; i < m_length; i++) m_data[i].~value_type();
+    }else{
+        m_capacity = smallestGreater2Power(length);
+        delete[] m_data;
+        m_data = new value_type[m_capacity];
+        for(int i = 0; i < length; i++) m_data[i] = value;
+    }
+    m_length = length;
+}
 
 
 template <typename T>
 void Vector<T>::assign(initializer_list<value_type> ilist)
-{}
+{
+    typename initializer_list<value_type>::iterator it = ilist.begin();
+    typename initializer_list<value_type>::iterator end = ilist.end();
+    int i = 0;
+    if(ilist.size() <= m_capacity){
+        while(it != end) m_data[i++] = *it++;
+    }else{
+        m_capacity = smallestGreater2Power(ilist.size());
+        delete[] m_data;
+        m_data = new value_type[m_capacity];
+        while(it != end) m_data[i++] = *it++;
+    }
+    m_length = i;
+}
 
 
 template <typename T>
-void Vector<T>::push_back(const_reference value){}
+void Vector<T>::push_back(const_reference value){
+    if(m_length == m_capacity){
+        m_capacity = smallestGreater2Power(m_capacity + 1);
+        pointer data = new value_type[m_capacity];
+        int i;
+        for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        delete[] m_data;
+        data[i] = value;
+        m_data = data;
+    }else{
+        m_data[m_length] = value;
+    }
+    m_length++;
+}
 
 
 template <typename T>
-void Vector<T>::push_back(value_type&& value){}
+void Vector<T>::push_back(value_type&& value){
+    if(m_length == m_capacity){
+        m_capacity = smallestGreater2Power(m_capacity + 1);
+        pointer data = new value_type[m_capacity];
+        int i;
+        for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        delete[] m_data;
+        data[i] = move(value);
+        m_data = data;
+    }else{
+        m_data[m_length] = move(value);
+    }
+    m_length++;
+}
 
 
 template <typename T>
-void Vector<T>::pop_back(){}
+void Vector<T>::pop_back(){
+    if(m_length) m_data[(m_length--)-1].~value_type();
+}
 
 
 template <typename T>
