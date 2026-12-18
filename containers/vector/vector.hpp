@@ -8,6 +8,16 @@ using std::initializer_list;
 
 namespace mystl
 {
+    inline size_t smallestGreater2Power(size_t x) {
+      x |= x >> 1;
+      x |= x >> 2;
+      x |= x >> 4;
+      x |= x >> 8;
+      x |= x >> 16;
+      x |= x >> 32;
+      return x;
+    }
+
     template <typename T>
     class Vector
     {
