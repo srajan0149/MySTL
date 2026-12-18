@@ -102,19 +102,19 @@ namespace mystl
         void push_back(const_reference value);
         void push_back(value_type&& value);
         void pop_back();
-        iterator insert(const_iterator position, const_reference value);
-        iterator insert(const_iterator position, value_type&& value);
+        iterator insert(iterator position, const_reference value);
+        iterator insert(iterator position, value_type&& value);
         iterator insert(
-            const_iterator position, size_t length, const_reference value
+            iterator position, size_t length, const_reference value
         );
         template <typename Iterator>
-        iterator insert(const_iterator position, Iterator begin, Iterator end);
-        iterator erase(const_iterator position);
-        iterator erase(const_iterator begin, const_iterator end);
+        iterator insert(iterator position, Iterator begin, Iterator end);
+        iterator erase(iterator position);
+        iterator erase(iterator begin, iterator end);
         void swap(Vector& other);
         void clear() noexcept;
         template <typename...Args>
-        iterator emplace(const_iterator position, Args&&... args);
+        iterator emplace(iterator position, Args&&... args);
         template <typename...Args>
         iterator emplace_back(Args&&... args);
 
@@ -129,5 +129,7 @@ namespace mystl
     };
 }
 
+
+#include "vector.cpp"
 
 #endif

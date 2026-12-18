@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "vector.hpp"
+#include "iterator.cpp"
 
 using std::size_t;
 using std::initializer_list;
@@ -446,43 +447,84 @@ void Vector<T>::push_back(value_type&& value){
 
 template <typename T>
 void Vector<T>::pop_back(){
-    if(m_length) m_data[(m_length--)-1].~value_type();
+    if(m_length) m_data[--m_length].~value_type();
 }
 
 
 template <typename T>
-auto Vector<T>::insert(const_iterator position, const_reference value)
+auto Vector<T>::insert(iterator position, const_reference value)
 -> iterator
-{}
+{
+    value_type temp = value;
+    size_t index = position - begin();
+    for(int i = index; i < m_length; i++) swap(temp, m_data[i]);
+    push_back(temp);
+    return begin() + index;
+}
 
 
 template <typename T>
-auto Vector<T>::insert(const_iterator position, value_type&& value)
+auto Vector<T>::insert(iterator position, value_type&& value)
 -> iterator
-{}
+{
+    value_type temp = move(value);
+    size_t index = position - begin();
+    for(int i = index; i < m_length; i++) swap(temp, m_data[i]);
+    push_back(temp);
+    return begin() + index;
+}
 
 
 template <typename T>
 auto Vector<T>::insert(
-    const_iterator position, size_t length, const_reference value
+    iterator position, size_t length, const_reference value
 ) -> iterator
-{}
+{
+    int i, j;
+    int index = position - begin();
+    int arr_length = (length < m_length - j)? length : m_length - j;
+    value_type* arr = new value_type[arr_length];
+
+    for(i = index, i = index; j < length && i < m_length; i++, j++){
+        arr[j] = move(m_data[i]);
+        m_data[i] = value;
+    }
+
+    while(j++ < length) push_back(value);
+
+    j = 0;
+    while(i < arr_length) push_back(move(arr[j++]));
+
+    delete[] arr;
+    return begin() + index;
+}
 
 
 
 template <typename T>
 template <typename Iterator>
-auto Vector<T>::insert(const_iterator position, Iterator begin, Iterator end)
+auto Vector<T>::insert(iterator position, Iterator begin, Iterator end)
 -> iterator
-{}
+{
+    int index = position - begin();
+    Vector<value_type> v;
+    Iterator it = begin;
+    for(int i = index; i < m_length; i++, it++){
+        v.push_back(move(m_data[i]));
+        m_data[i] = *it;
+    }
+    while(it != end) push_back(*it);
+    for(reference value: v) push_back(move(value));
+    return begin() + index;
+}
 
 
 template <typename T>
-auto Vector<T>::erase(const_iterator position) -> iterator {}
+auto Vector<T>::erase(iterator position) -> iterator {}
 
 
 template <typename T>
-auto Vector<T>::erase(const_iterator begin, const_iterator end) -> iterator {}
+auto Vector<T>::erase(iterator begin, iterator end) -> iterator {}
 
 
 template <typename T>
@@ -495,7 +537,7 @@ void Vector<T>::clear() noexcept{}
 
 template <typename T>
 template <typename...Args>
-auto Vector<T>::emplace(const_iterator position, Args&&... args) -> iterator {}
+auto Vector<T>::emplace(iterator position, Args&&... args) -> iterator {}
 
 
 template <typename T>
