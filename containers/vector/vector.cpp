@@ -45,7 +45,7 @@ template <typename Iterator>
 Vector<T>::Vector(Iterator first, Iterator last)
 {
     // Initialise m_data now or later in emplace_back??
-    m_data = new int[0];
+    m_data = new value_type[0];
     Iterator it = first;
     while(it != last) emplace_back(*it++);
 }
@@ -236,11 +236,11 @@ template <typename T>
 void Vector<T>::resize(size_t length)
 {
     if(length <= m_length)
-        for(int i = length; i < m_length; i++) m_data[i].~value_type();
+        for(size_t i = length; i < m_length; i++) m_data[i].~value_type();
     else if(length > m_capacity){
         m_capacity = smallestGreater2Power(length);
         pointer data = new value_type[m_capacity];
-        for(int i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        for(size_t i = 0; i < m_length; i++) data[i] = move(m_data[i]);
         delete[] m_data;
         m_data = data;
     }
@@ -252,11 +252,11 @@ template <typename T>
 void Vector<T>::resize(size_t length, const_reference value)
 {
     if(length <= m_length)
-        for(int i = length; i < m_length; i++) m_data[i].~value_type();
+        for(size_t i = length; i < m_length; i++) m_data[i].~value_type();
     else if(length > m_capacity){
         m_capacity = smallestGreater2Power(length);
         pointer data = new value_type[m_capacity];
-        int i;
+        size_t i;
         for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
         for(; i < length; i++) data[i] = value;
         delete[] m_data;
@@ -279,7 +279,7 @@ void Vector<T>::reserve(size_t capacity)
 {
     if(capacity <= m_capacity) return;
     pointer data = new value_type[capacity];
-    for(int i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+    for(size_t i = 0; i < m_length; i++) data[i] = move(m_data[i]);
     delete[] m_data;
     m_data = data;
     m_capacity = capacity;
@@ -292,7 +292,7 @@ void Vector<T>::shrink_to_fit()
 {
     if(m_length == m_capacity) return;
     pointer data = new value_type[m_length];
-    for(int i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+    for(size_t i = 0; i < m_length; i++) data[i] = move(m_data[i]);
     delete[] m_data;
     m_data = data;
     m_capacity = m_length;
@@ -370,7 +370,7 @@ template <typename T>
 template <typename Iterator>
 void Vector<T>::assign(Iterator first, Iterator last)
 {
-    int i = 0;
+    size_t i = 0;
     Iterator it = first;
     for(; i < m_capacity && it != last; i++, it++) m_data[i] = *it;
     while(it++ != last) push_back(*it);
@@ -381,14 +381,14 @@ template <typename T>
 void Vector<T>::assign(size_t length, const_reference value)
 {
     if(length <= m_capacity){
-        int i;
+        size_t i;
         for(i = 0; i < length; i++) m_data[i] = value;
         for(; i < m_length; i++) m_data[i].~value_type();
     }else{
         m_capacity = smallestGreater2Power(length);
         delete[] m_data;
         m_data = new value_type[m_capacity];
-        for(int i = 0; i < length; i++) m_data[i] = value;
+        for(size_t i = 0; i < length; i++) m_data[i] = value;
     }
     m_length = length;
 }
@@ -399,7 +399,7 @@ void Vector<T>::assign(initializer_list<value_type> ilist)
 {
     typename initializer_list<value_type>::iterator it = ilist.begin();
     typename initializer_list<value_type>::iterator end = ilist.end();
-    int i = 0;
+    size_t i = 0;
     if(ilist.size() <= m_capacity){
         while(it != end) m_data[i++] = *it++;
     }else{
@@ -417,7 +417,7 @@ void Vector<T>::push_back(const_reference value){
     if(m_length == m_capacity){
         m_capacity = smallestGreater2Power(m_capacity + 1);
         pointer data = new value_type[m_capacity];
-        int i;
+        size_t i;
         for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
         delete[] m_data;
         data[i] = value;
@@ -434,7 +434,7 @@ void Vector<T>::push_back(value_type&& value){
     if(m_length == m_capacity){
         m_capacity = smallestGreater2Power(m_capacity + 1);
         pointer data = new value_type[m_capacity];
-        int i;
+        size_t i;
         for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
         delete[] m_data;
         data[i] = move(value);
@@ -458,7 +458,7 @@ auto Vector<T>::insert(iterator position, const_reference value)
 {
     value_type temp = value;
     size_t index = position - begin();
-    for(int i = index; i < m_length; i++) swap(temp, m_data[i]);
+    for(size_t i = index; i < m_length; i++) swap(temp, m_data[i]);
     push_back(temp);
     return begin() + index;
 }
@@ -470,7 +470,7 @@ auto Vector<T>::insert(iterator position, value_type&& value)
 {
     value_type temp = move(value);
     size_t index = position - begin();
-    for(int i = index; i < m_length; i++) swap(temp, m_data[i]);
+    for(size_t i = index; i < m_length; i++) swap(temp, m_data[i]);
     push_back(temp);
     return begin() + index;
 }
@@ -481,9 +481,9 @@ auto Vector<T>::insert(
     iterator position, size_t length, const_reference value
 ) -> iterator
 {
-    int i, j;
-    int index = position - begin();
-    int arr_length = (length < m_length - j)? length : m_length - j;
+    size_t i, j;
+    size_t index = position - begin();
+    size_t arr_length = (length < m_length - j)? length : m_length - j;
     value_type* arr = new value_type[arr_length];
 
     for(i = index, i = index; j < length && i < m_length; i++, j++){
@@ -507,10 +507,10 @@ template <typename Iterator>
 auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
 -> iterator
 {
-    int index = position - begin();
+    size_t index = position - begin();
     Vector<value_type> v;
     Iterator it = first;
-    for(int i = index; i < m_length; i++, it++){
+    for(size_t i = index; i < m_length; i++, it++){
         v.push_back(move(m_data[i]));
         m_data[i] = *it;
     }
@@ -523,7 +523,7 @@ auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
 template <typename T>
 auto Vector<T>::erase(iterator position) -> iterator {
     size_t index = position - begin();
-    for(int i = index + 1; i < m_length; i++) swap(m_data[i-1], m_data[i]);
+    for(size_t i = index + 1; i < m_length; i++) swap(m_data[i-1], m_data[i]);
     pop_back();
     return begin() + index;
 }
@@ -558,7 +558,7 @@ template <typename T>
 template <typename...Args>
 auto Vector<T>::emplace(iterator position, Args&&... args) -> iterator
 {
-    int index = position - begin();
+    size_t index = position - begin();
     insert(position, value_type(args...));
     return begin() + index;
 }
