@@ -46,7 +46,7 @@ namespace mystl
         Vector(size_t length);
         Vector(size_t length, const value_type& value);
         template <typename Iterator>
-        Vector(Iterator begin, Iterator end);
+        Vector(Iterator first, Iterator last);
         Vector(const Vector& v);
         Vector(Vector&& v);
         Vector(initializer_list<value_type> ilist);
@@ -96,7 +96,7 @@ namespace mystl
 
         // Modifiers
         template <typename Iterator>
-        void assign(Iterator begin, Iterator end);
+        void assign(Iterator first, Iterator last);
         void assign(size_t length, const_reference value);
         void assign(initializer_list<value_type> ilist);
         void push_back(const_reference value);
@@ -108,9 +108,9 @@ namespace mystl
             iterator position, size_t length, const_reference value
         );
         template <typename Iterator>
-        iterator insert(iterator position, Iterator begin, Iterator end);
+        iterator insert(iterator position, Iterator first, Iterator last);
         iterator erase(iterator position);
-        iterator erase(iterator begin, iterator end);
+        iterator erase(iterator first, iterator last);
         void swap(Vector& other);
         void clear() noexcept;
         template <typename...Args>

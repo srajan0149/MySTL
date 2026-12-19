@@ -41,12 +41,12 @@ Vector<T>::Vector(size_t length, const value_type& value)
 
 template <typename T>
 template <typename Iterator>
-Vector<T>::Vector(Iterator begin, Iterator end)
+Vector<T>::Vector(Iterator first, Iterator last)
 {
     // Initialise m_data now or later in emplace_back??
     m_data = new int[0];
-    Iterator it = begin;
-    while(it != end) emplace_back(*it++);
+    Iterator it = first;
+    while(it != last) emplace_back(*it++);
 }
 
 
@@ -367,12 +367,12 @@ auto Vector<T>::data() const -> const_pointer { return m_data; }
  */
 template <typename T>
 template <typename Iterator>
-void Vector<T>::assign(Iterator begin, Iterator end)
+void Vector<T>::assign(Iterator first, Iterator last)
 {
     int i = 0;
-    Iterator it = begin;
-    for(; i < m_capacity && it != end; i++, it++) m_data[i] = *it;
-    while(it++ != end) push_back(*it);
+    Iterator it = first;
+    for(; i < m_capacity && it != last; i++, it++) m_data[i] = *it;
+    while(it++ != last) push_back(*it);
 }
 
 
@@ -503,17 +503,17 @@ auto Vector<T>::insert(
 
 template <typename T>
 template <typename Iterator>
-auto Vector<T>::insert(iterator position, Iterator begin, Iterator end)
+auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
 -> iterator
 {
     int index = position - begin();
     Vector<value_type> v;
-    Iterator it = begin;
+    Iterator it = first;
     for(int i = index; i < m_length; i++, it++){
         v.push_back(move(m_data[i]));
         m_data[i] = *it;
     }
-    while(it != end) push_back(*it);
+    while(it != last) push_back(*it);
     for(reference value: v) push_back(move(value));
     return begin() + index;
 }
@@ -524,7 +524,7 @@ auto Vector<T>::erase(iterator position) -> iterator {}
 
 
 template <typename T>
-auto Vector<T>::erase(iterator begin, iterator end) -> iterator {}
+auto Vector<T>::erase(iterator first, iterator last) -> iterator {}
 
 
 template <typename T>
