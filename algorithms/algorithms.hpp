@@ -25,4 +25,7 @@ bool lexicographical_compare(
     );
 }
 
+
+#include "lexicographical_compare.inl"
+
 #endif

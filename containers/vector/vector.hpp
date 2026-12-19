@@ -130,6 +130,6 @@ namespace mystl
 }
 
 
-#include "vector.cpp"
+#include "vector.inl"
 
 #endif

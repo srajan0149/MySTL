@@ -95,7 +95,7 @@ namespace mystl
     };
 }
 
-#include "array.cpp"
-#include "iterator.cpp"
+#include "array.inl"
+#include "iterator.inl"
 
 #endif

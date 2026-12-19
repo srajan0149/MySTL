@@ -1,5 +1,3 @@
-#include "algorithms.hpp"
-
 namespace mystl
 {
     // Lexicographical comparison

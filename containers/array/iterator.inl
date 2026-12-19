@@ -1,5 +1,5 @@
-#ifndef MYSTL_ARRAY_ITERATOR_CPP
-#define MYSTL_ARRAY_ITERATOR_CPP
+#ifndef MYSTL_ARRAY_ITERATOR_INL
+#define MYSTL_ARRAY_ITERATOR_INL
 
 #include <cstdlib>
 #include <cstring>

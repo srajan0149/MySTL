@@ -1,9 +1,10 @@
-#ifndef MYSTL_ARRAY_CPP
-#define MYSTL_ARRAY_CPP
+#ifndef MYSTL_ARRAY_INL
+#define MYSTL_ARRAY_INL
 
 #include <stdexcept>
 
 #include "array.hpp"
+#include "../../algorithms/algorithms.hpp"
 
 using namespace mystl;
 

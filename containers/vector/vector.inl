@@ -1,13 +1,13 @@
-#ifndef MYSTL_VECTOR_CPP
-#define MYSTL_VECTOR_CPP
+#ifndef MYSTL_VECTOR_INL
+#define MYSTL_VECTOR_INL
 
 #include <initializer_list>
 #include <stdexcept>
 #include <utility>
 
 #include "vector.hpp"
-#include "iterator.cpp"
-#include "../../algorithms/lexicographical_compare.cpp"
+#include "iterator.inl"
+#include "../../algorithms/algorithms.hpp"
 
 using std::size_t;
 using std::initializer_list;
