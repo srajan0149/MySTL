@@ -120,7 +120,7 @@ public:
     using reference = const_reference;
 
 private:
-    pointer m_ptr = nullptr;
+    const_pointer m_ptr = nullptr;
 
 public:
     const_iterator(){}
@@ -206,7 +206,7 @@ public:
         return it1.m_ptr - it2.m_ptr;
     }
 
-    pointer ptr() { return m_ptr; }
+    const_pointer ptr() { return m_ptr; }
     const_pointer ptr() const { return m_ptr; }
 };
 
@@ -328,7 +328,7 @@ public:
     using reference = const_reference;
 
 private:
-    pointer m_ptr = nullptr;
+    const_pointer m_ptr = nullptr;
 
 public:
     const_reverse_iterator(){}
@@ -414,7 +414,7 @@ public:
         return it2.m_ptr - it1.m_ptr;
     }
 
-    pointer ptr() { return m_ptr; }
+    const_pointer ptr() { return m_ptr; }
     const_pointer ptr() const { return m_ptr; }
 };
 
