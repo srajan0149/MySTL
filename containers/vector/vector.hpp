@@ -116,7 +116,7 @@ namespace mystl
         template <typename...Args>
         iterator emplace(iterator position, Args&&... args);
         template <typename...Args>
-        iterator emplace_back(Args&&... args);
+        void emplace_back(Args&&... args);
 
         // Non-member function overloads
         friend bool operator==(const Vector& lhs, const Vector& rhs);

@@ -14,7 +14,7 @@ Implementing data structures which can be accessed sequentially
 | `deque` | double-ended queue | pending |
 | `forward_list` | singly-linked list | pending |
 | `list` | doubly-linked list | pending |
-| `vector` | resizable contiguous array | pending |
+| `vector` | resizable contiguous array | started |
 
 ## Associative containers
 Sorted data structures implementation that can be quickly searched in O(logn) 

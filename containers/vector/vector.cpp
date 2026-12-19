@@ -7,6 +7,7 @@
 
 #include "vector.hpp"
 #include "iterator.cpp"
+#include "../../algorithms/lexicographical_compare.cpp"
 
 using std::size_t;
 using std::initializer_list;
@@ -520,44 +521,115 @@ auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
 
 
 template <typename T>
-auto Vector<T>::erase(iterator position) -> iterator {}
+auto Vector<T>::erase(iterator position) -> iterator {
+    size_t index = position - begin();
+    for(int i = index + 1; i < m_length; i++) swap(m_data[i-1], m_data[i]);
+    pop_back();
+    return begin() + index;
+}
 
 
 template <typename T>
-auto Vector<T>::erase(iterator first, iterator last) -> iterator {}
+auto Vector<T>::erase(iterator first, iterator last) -> iterator
+{
+    // Will complete it later
+}
 
 
 template <typename T>
-void Vector<T>::swap(Vector& other){}
+void Vector<T>::swap(Vector& other){
+    swap(m_length, other.m_length);
+    swap(m_capacity, other.m_capacity);
+    swap(m_data, other.m_data);
+}
 
 
 template <typename T>
-void Vector<T>::clear() noexcept{}
+void Vector<T>::clear() noexcept
+{
+    delete[] m_data;
+    m_length = 0;
+    m_capacity = 0;
+    m_data = nullptr;
+}
 
 
 template <typename T>
 template <typename...Args>
-auto Vector<T>::emplace(iterator position, Args&&... args) -> iterator {}
+auto Vector<T>::emplace(iterator position, Args&&... args) -> iterator
+{
+    int index = position - begin();
+    insert(position, value_type(args...));
+    return begin() + index;
+}
 
 
 template <typename T>
 template <typename...Args>
-auto Vector<T>::emplace_back(Args&&... args) -> iterator {}
+void Vector<T>::emplace_back(Args&&... args)
+{
+    push_back(value_type(args...));
+}
 
 
 template <typename T>
-bool operator==(const Vector<T>& lhs, const Vector<T>& rhs){}
+bool operator==(const Vector<T>& lhs, const Vector<T>& rhs){
+    if(lhs.m_length != rhs.m_length) return false;
+    size_t length = (lhs.m_length < rhs.m_length) ? lhs.m_length : rhs.m_length;
+    for(size_t i = 0; i < length; i++)
+        if(lhs.m_data[i] != rhs.m_data[i]) return false;
+    return true;
+}
+
+
 template <typename T>
-bool operator!=(const Vector<T>& lhs, const Vector<T>& rhs){}
+bool operator!=(const Vector<T>& lhs, const Vector<T>& rhs){
+    return !operator== (lhs, rhs);
+}
+
+
 template <typename T>
-bool operator< (const Vector<T>& lhs, const Vector<T>& rhs){}
+bool operator< (const Vector<T>& lhs, const Vector<T>& rhs)
+{
+    return lexicographical_compare(
+        lhs.begin(), lhs.end(), rhs.begin(), rhs.end()
+    );
+}
+
+
 template <typename T>
-bool operator<=(const Vector<T>& lhs, const Vector<T>& rhs){}
+bool operator<=(const Vector<T>& lhs, const Vector<T>& rhs)
+{
+    return !lexicographical_compare(
+        rhs.begin(), rhs.end(), lhs.begin(), lhs.end()
+    );
+}
+
+
 template <typename T>
-bool operator> (const Vector<T>& lhs, const Vector<T>& rhs){}
+bool operator> (const Vector<T>& lhs, const Vector<T>& rhs)
+{
+    return lexicographical_compare(
+        rhs.begin(), rhs.end(), lhs.begin(), lhs.end()
+    );
+}
+
+
 template <typename T>
-bool operator>=(const Vector<T>& lhs, const Vector<T>& rhs){}
+bool operator>=(const Vector<T>& lhs, const Vector<T>& rhs)
+{
+    return !lexicographical_compare(
+        lhs.begin(), lhs.end(), rhs.begin(), rhs.end()
+    );
+}
+
+
 template <typename T>
-void swap(Vector<T>& v1, Vector<T>& v2){}
+void swap(Vector<T>& v1, Vector<T>& v2)
+{
+    swap(v1.m_length, v2.m_length);
+    swap(v1.m_capacity, v2.m_capacity);
+    swap(v1.m_data, v2.m_data);
+}
 
 #endif
