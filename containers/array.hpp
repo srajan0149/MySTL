@@ -3,15 +3,54 @@
 
 #include <initializer_list>
 #include <stdexcept>
+#include <type_traits>
 
 
 using std::initializer_list;
 using std::size_t;
 using std::out_of_range;
+using std::conditional;
 
 
 namespace mystl
 {
+    /***************************************************************************
+     * Array iterator template template
+     **************************************************************************/
+    template <typename T, bool isConst>
+    class ArrayIterator
+    {
+    public:
+        using value_type = typename conditional<isConst, const T, T>::type;
+        using reference = value_type&;
+        using const_reference = const value_type&;
+        using pointer = value_type*;
+        using iterator_reference = ArrayIterator<T, isConst>&;
+
+    private:
+        pointer m_ptr = nullptr;
+
+    public:
+        ArrayIterator(){}
+        ArrayIterator(const pointer ptr){}
+        ArrayIterator(ArrayIterator<T, true>& it){ m_ptr = it.m_ptr; }
+        ArrayIterator(ArrayIterator<T, false>& it){ m_ptr = it.m_ptr; }
+
+        iterator_reference operator= (iterator_reference it)
+        {
+            m_ptr = it.m_ptr;
+        }
+
+        template <typename Int>
+        reference operator[] (Int index) { return m_ptr[index]; }
+
+        template <typename Int>
+        const_reference operator[] (Int index) const { return m_ptr[index]; }
+
+        pointer ptr(){ return m_ptr; }
+
+    };
+
     template <typename T, size_t N>
     class Array
     {
@@ -148,7 +187,7 @@ namespace mystl
     }
 
     template <typename T, size_t N>
-    auto Array<T, N>::at(size_t index) -> reference
+    auto Array<T, N>::at(size_t index) const -> const_reference
     {
         if(index >= N) throw out_of_range("Can not access element of range");
         return m_data[index];
@@ -184,14 +223,127 @@ namespace mystl
     /***************************************************************************
      * Iterators
      **************************************************************************/
-    auto Array<T, N::begin() -> iterator
+    template <typename T, size_t N>
+    auto Array<T, N>::begin() -> iterator
     {
         return m_data;
     }
 
+    template <typename T, size_t N>
     auto Array<T, N>::begin() const -> const_iterator
     {
         return m_data;
     }
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::end() -> iterator
+    {
+        return m_data + N;
+    }
+
+    template <typename T, size_t N>
+    auto Array<T, N>::end() const -> const_iterator
+    {
+        return m_data + N;
+    }
+
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::cbegin() const -> const_iterator
+    {
+        return m_data;
+    }
+
+    template <typename T, size_t N>
+    auto Array<T, N>::cend() const -> const_iterator
+    {
+        return m_data + N;
+    }
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::rbegin() -> reverse_iterator
+    {
+        return m_data + N - 1;
+    }
+
+    template <typename T, size_t N>
+    auto Array<T, N>::rbegin() const -> const_reverse_iterator
+    {
+        return m_data + N - 1;
+    }
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::rend() -> reverse_iterator
+    {
+        return m_data - 1;
+    }
+
+    template <typename T, size_t N>
+    auto Array<T, N>::rend() const -> const_reverse_iterator
+    {
+        return m_data - 1;
+    }
+
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::crbegin() const -> const_reverse_iterator
+    {
+        return m_data + N - 1;
+    }
+
+    template <typename T, size_t N>
+    auto Array<T, N>::crend() const -> const_reverse_iterator
+    {
+        return m_data - 1;
+    }
+
+
+    /***************************************************************************
+     * Capacity
+     **************************************************************************/
+    template <typename T, size_t N>
+    auto Array<T, N>::empty() const -> bool
+    {
+        return !N;
+    }
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::length() const -> size_t
+    {
+        return N;
+    }
+
+
+    /***************************************************************************
+     * Operations
+     **************************************************************************/
+    template <typename T, size_t N>
+    auto Array<T, N>::fill(const_reference value) -> void
+    {
+        for(size_t i = 0; i < N; i++) m_data[i] = value;
+    }
+
+    template <typename T, size_t N>
+    auto Array<T, N>::fill(value_type&& value) -> void
+    {
+        value_type temp = move(value);
+        for(size_t i = 0; i < N; i++) m_data[i] = value;
+    }
+
+
+    template <typename T, size_t N>
+    auto Array<T, N>::swap(Array<T, N>& other) -> void
+    {
+        pointer temp = other.m_data;
+        other.m_data = m_data;
+        m_data = temp;
+    }
+
 }   // namespace mystl
 #endif
