@@ -5,7 +5,6 @@
 #include <stdexcept>
 #include <type_traits>
 
-
 using std::initializer_list;
 using std::size_t;
 using std::out_of_range;
@@ -17,40 +16,166 @@ namespace mystl
     /***************************************************************************
      * Array iterator template template
      **************************************************************************/
-    template <typename T, bool isConst>
+    template <typename T, bool isConst, bool isReverse>
     class ArrayIterator
     {
     public:
+        ///////////////////////////////////////////////////////////
+        /// "Using" aliases
+        ///////////////////////////////////////////////////////////
         using value_type = typename conditional<isConst, const T, T>::type;
         using reference = value_type&;
         using const_reference = const value_type&;
         using pointer = value_type*;
-        using iterator_reference = ArrayIterator<T, isConst>&;
 
     private:
         pointer m_ptr = nullptr;
 
     public:
+        ///////////////////////////////////////////////////////////
+        /// Constructors
+        ///////////////////////////////////////////////////////////
         ArrayIterator(){}
-        ArrayIterator(const pointer ptr){}
-        ArrayIterator(ArrayIterator<T, true>& it){ m_ptr = it.m_ptr; }
-        ArrayIterator(ArrayIterator<T, false>& it){ m_ptr = it.m_ptr; }
 
-        iterator_reference operator= (iterator_reference it)
+        ArrayIterator(const pointer ptr): m_ptr{ptr} {}
+
+        ArrayIterator(ArrayIterator<T, true, isReverse>& it)
         {
             m_ptr = it.m_ptr;
         }
 
-        template <typename Int>
-        reference operator[] (Int index) { return m_ptr[index]; }
+        ArrayIterator(ArrayIterator<T, false, isReverse>& it)
+        {
+            m_ptr = it.m_ptr;
+        }
+
+        ///////////////////////////////////////////////////////////
+        /// Copy assignment operator
+        ///////////////////////////////////////////////////////////
+        auto operator= (ArrayIterator<T, isConst, isReverse>& it)
+        -> ArrayIterator<T, isConst, isReverse>&
+        {
+            m_ptr = it.m_ptr;
+        }
+
+        auto operator= (ArrayIterator<T, !isConst, isReverse>& it)
+        -> ArrayIterator<T, isConst, isReverse>&
+        {
+            m_ptr = it.m_ptr;
+        }
+
+        ///////////////////////////////////////////////////////////
+        /// Element access
+        ///////////////////////////////////////////////////////////
+        auto operator* () const -> reference
+        {
+           return *m_ptr;
+        }
 
         template <typename Int>
-        const_reference operator[] (Int index) const { return m_ptr[index]; }
+        auto operator[] (Int index) const -> reference
+        {
+            // Compiler should be able to remove other branch at compile-time
+            // constexpr does not gurrantee compile time evaluation
+            // and consteval is not in C++11
+            if(isReverse) return *(m_ptr - index);
+            else return *(m_ptr + index);
+        }
 
-        pointer ptr(){ return m_ptr; }
+        ///////////////////////////////////////////////////////////
+        /// Relational operators
+        ///////////////////////////////////////////////////////////
+        friend bool operator==
+        (const ArrayIterator it1, const ArrayIterator it2)
+        {
+            return it1.m_ptr == it2.m_ptr;
+        }
 
+        friend bool operator!=
+        (const ArrayIterator it1, const ArrayIterator it2)
+        {
+            return it1.m_ptr != it2.m_ptr;
+        }
+
+        friend bool operator<
+        (const ArrayIterator it1, const ArrayIterator it2)
+        {
+            if(isReverse) return it1.m_ptr > it2.m_ptr;
+            else return it1.m_ptr < it2.m_ptr;
+        }
+
+        friend bool operator<=
+        (const ArrayIterator it1, const ArrayIterator it2)
+        {
+            if(isReverse) return it1.m_ptr >= it2.m_ptr;
+            else return it1.m_ptr < it2.m_ptr;
+        }
+
+        friend bool operator>
+        (const ArrayIterator it1, const ArrayIterator it2)
+        {
+            if(isReverse) return it1.m_ptr < it2.m_ptr;
+            else return it1.m_ptr > it2.m_ptr;
+        }
+
+        friend bool operator>=
+        (const ArrayIterator it1, const ArrayIterator it2)
+        {
+            if(isReverse) return it1.m_ptr <= it2.m_ptr;
+            else return it1.m_ptr >= it2.m_ptr;
+        }
+
+        ///////////////////////////////////////////////////////////
+        /// Increment and Decrement operators
+        ///////////////////////////////////////////////////////////
+        auto operator++ () -> ArrayIterator
+        {
+            if(isReverse) m_ptr--;
+            else m_ptr++;
+            return *this;
+        }
+
+        auto operator-- () -> ArrayIterator
+        {
+            if(isReverse) m_ptr++;
+            else m_ptr--;
+            return *this;
+        }
+
+        template <typename Int>
+        friend auto operator+ (const ArrayIterator& it, Int n) -> ArrayIterator
+        {
+            if(isReverse) return it.m_ptr - n;
+            else return it.m_ptr + n;
+        }
+
+        template <typename Int>
+        friend auto operator- (const ArrayIterator& it, Int n) -> ArrayIterator
+        {
+            if(isReverse) return it.m_ptr + n;
+            else return it.m_ptr - n;
+        }
+
+        friend auto operator-
+        (const ArrayIterator& it1, const ArrayIterator& it2) -> size_t
+        {
+            if(isReverse) return it2.m_ptr - it1.m_ptr;
+            else return it1.m_ptr - it2.m_ptr;
+        }
+
+        ///////////////////////////////////////////////////////////
+        /// Pointer getter
+        ///////////////////////////////////////////////////////////
+        auto ptr() const -> pointer
+        {
+            return m_ptr;
+        }
     };
 
+
+    /***************************************************************************
+     * Array template
+     **************************************************************************/
     template <typename T, size_t N>
     class Array
     {
@@ -61,10 +186,10 @@ namespace mystl
         using pointer = T*;
         using const_pointer = const T*;
 
-        class iterator;
-        class const_iterator;
-        class reverse_iterator;
-        class const_reverse_iterator;
+        using iterator = ArrayIterator<T, false, false>;
+        using const_iterator = ArrayIterator<T, true, false>;
+        using reverse_iterator = ArrayIterator<T, false, true>;
+        using const_reverse_iterator = ArrayIterator<T, true, true>;
 
     private:
         pointer m_data = new value_type[N];
