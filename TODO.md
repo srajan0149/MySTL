@@ -2,7 +2,7 @@
 - [x] confirm what all things to test in containers
 - [x] complete const_iterator, reverse_iterator, const_reverse_iterator in array
 - [x] implement vector
-- [ ] ~~complete tests for array~~ reimplement array (with the learnings I had
+- [x] ~~complete tests for array~~ reimplement array (with the learnings I had
 with vector implementation)
 - [ ] complete tests for array
 - [ ] complete tests for vector

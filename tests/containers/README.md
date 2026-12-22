@@ -26,5 +26,5 @@ single container, I will skip a lot of things.
 
 # What things I want to check, but not right now?
 - Performance
-- Finding bugs or leaks using tools like valgrind
+- Finding bugs or leaks using tools like valgrind (although I dont think would be any memory leak because of destructors)
 - Comparing the source code with actual standard implementation

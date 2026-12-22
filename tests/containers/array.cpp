@@ -1,7 +1,7 @@
 #include <array>
 #include <iostream>
 
-#include "../../containers/array/array.hpp"
+#include "../../containers/array.hpp"
 
 /*
  * Explain your test here if its not clear by the label
