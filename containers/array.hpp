@@ -248,8 +248,8 @@ namespace mystl
     template <typename T, size_t N>
     Array<T, N>::Array(initializer_list<value_type> ilist)
     {
-        initializer_list<value_type> it = ilist.begin();
-        initializer_list<value_type> last = ilist.end();
+        typename initializer_list<value_type>::iterator it = ilist.begin();
+        typename initializer_list<value_type>::iterator last = ilist.end();
         size_t i = 0;
         while(it != last) m_data[i++] = *it;
     }
@@ -285,6 +285,7 @@ namespace mystl
         typename initializer_list<value_type>::iterator it = ilist.begin();
         typename initializer_list<value_type>::iterator last = ilist.end();
         for(size_t i = 0; i < N && it != last; i++, it++) m_data[i] = *it;
+        return *this;
     }
 
 
