@@ -250,8 +250,7 @@ namespace mystl
     {
         typename initializer_list<value_type>::iterator it = ilist.begin();
         typename initializer_list<value_type>::iterator last = ilist.end();
-        size_t i = 0;
-        while(it != last) m_data[i++] = *it;
+        for(size_t i = 0; i < N && it != last; i++, it++) m_data[i] = *it;
     }
 
     template <typename T, size_t N>
@@ -268,6 +267,7 @@ namespace mystl
     auto Array<T, N>::operator= (const Array<T, N>& arr) -> Array<T, N>&
     {
         for(size_t i = 0; i < N; i++) m_data[i] = arr.m_data[i];
+        return *this;
     }
 
     template <typename T, size_t N>
@@ -276,6 +276,7 @@ namespace mystl
         delete[] m_data;
         m_data = arr.m_data;
         arr.m_data = nullptr;
+        return *this;
     }
 
     template <typename T, size_t N>
