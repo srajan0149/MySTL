@@ -53,16 +53,18 @@ namespace mystl
         ///////////////////////////////////////////////////////////
         /// Copy assignment operator
         ///////////////////////////////////////////////////////////
-        auto operator= (ArrayIterator<T, isConst, isReverse>& it)
+        auto operator= (ArrayIterator<T, isConst, isReverse> it)
         -> ArrayIterator<T, isConst, isReverse>&
         {
             m_ptr = it.m_ptr;
+            return *this;
         }
 
-        auto operator= (ArrayIterator<T, !isConst, isReverse>& it)
+        auto operator= (ArrayIterator<T, !isConst, isReverse> it)
         -> ArrayIterator<T, isConst, isReverse>&
         {
             m_ptr = it.m_ptr;
+            return *this;
         }
 
         ///////////////////////////////////////////////////////////
@@ -129,18 +131,34 @@ namespace mystl
         ///////////////////////////////////////////////////////////
         /// Increment and Decrement operators
         ///////////////////////////////////////////////////////////
-        auto operator++ () -> ArrayIterator
+        auto operator++ () -> ArrayIterator&
         {
             if(isReverse) m_ptr--;
             else m_ptr++;
             return *this;
         }
 
-        auto operator-- () -> ArrayIterator
+        auto operator++ (int) -> ArrayIterator
+        {
+            ArrayIterator temp = *this;
+            if(isReverse) m_ptr--;
+            else m_ptr++;
+            return temp;
+        }
+
+        auto operator-- () -> ArrayIterator&
         {
             if(isReverse) m_ptr++;
             else m_ptr--;
             return *this;
+        }
+
+        auto operator-- (int) -> ArrayIterator
+        {
+            ArrayIterator temp = *this;
+            if(isReverse) m_ptr++;
+            else m_ptr--;
+            return temp;
         }
 
         template <typename Int>
