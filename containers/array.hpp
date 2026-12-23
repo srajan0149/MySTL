@@ -174,7 +174,7 @@ namespace mystl
 
 
     /***************************************************************************
-     * Array template
+     * Array class declaration
      **************************************************************************/
     template <typename T, size_t N>
     class Array
@@ -191,19 +191,12 @@ namespace mystl
         using reverse_iterator = ArrayIterator<T, false, true>;
         using const_reverse_iterator = ArrayIterator<T, true, true>;
 
-    private:
-        pointer m_data = new value_type[N];
+        static_assert(N != 0);
+        value_type m_data[N];
 
     public:
-        Array();
-        Array(initializer_list<value_type> ilist);
-
-        ~Array();
-
-        // Copy and move assignment operator
-        Array& operator= (const Array& arr);
-        Array& operator= (Array&& arr);
-        Array& operator= (initializer_list<value_type> ilist);
+        template <size_t M>
+        Array& operator= (const value_type (&arr)[M]);
 
         // Element access
         reference operator[] (size_t index);
@@ -239,53 +232,17 @@ namespace mystl
         void swap(Array& other);
     };
 
-    /***************************************************************************
-     * Constructors and Destructor
-     **************************************************************************/
-    template <typename T, size_t N>
-    Array<T, N>::Array(){}
-
-    template <typename T, size_t N>
-    Array<T, N>::Array(initializer_list<value_type> ilist)
-    {
-        typename initializer_list<value_type>::iterator it = ilist.begin();
-        typename initializer_list<value_type>::iterator last = ilist.end();
-        for(size_t i = 0; i < N && it != last; i++, it++) m_data[i] = *it;
-    }
-
-    template <typename T, size_t N>
-    Array<T, N>::~Array()
-    {
-        delete[] m_data;
-    }
-
 
     /***************************************************************************
      * Copy and move assignment operators
      **************************************************************************/
     template <typename T, size_t N>
-    auto Array<T, N>::operator= (const Array<T, N>& arr) -> Array<T, N>&
-    {
-        for(size_t i = 0; i < N; i++) m_data[i] = arr.m_data[i];
-        return *this;
-    }
-
-    template <typename T, size_t N>
-    auto Array<T, N>::operator= (Array<T, N>&& arr) -> Array<T, N>&
-    {
-        delete[] m_data;
-        m_data = arr.m_data;
-        arr.m_data = nullptr;
-        return *this;
-    }
-
-    template <typename T, size_t N>
-    auto Array<T, N>::operator= (initializer_list<value_type> ilist)
+    template <size_t M>
+    auto Array<T, N>::operator= (const value_type (&arr)[M])
     -> Array<T, N>&
     {
-        typename initializer_list<value_type>::iterator it = ilist.begin();
-        typename initializer_list<value_type>::iterator last = ilist.end();
-        for(size_t i = 0; i < N && it != last; i++, it++) m_data[i] = *it;
+        static_assert(M <= N);
+        for(size_t i = 0; i < M; i++) m_data[i] = arr[i];
         return *this;
     }
 
