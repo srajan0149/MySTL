@@ -207,13 +207,14 @@ bool test8()
 }
 
 
-bool test9(){
+bool test9()
+{
     char label[] = "Fill test";
     cout << label;
 
     Array<array<char, 5>, 20> myarr;
     array<array<char, 5>, 20> stdarr;
-    bool cmp_result = cmp_array(myarr, stdarr);
+    bool cmp_result = cmp_array(myarr, stdarr, false);
 
     array<char, 5> a {"Hell"};
     myarr.fill(a);              // lvalue test
