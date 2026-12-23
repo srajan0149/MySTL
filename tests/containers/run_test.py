@@ -16,9 +16,12 @@ int main()
 
     int i = 1;
     for(bool (*test)() : tests){
+        if(!test){ i++; continue; }
         std::cout << "Test " << i++ << ": ";
         bool ret = test();
-        std::cout << " - " << (ret ? "Passed":"Failed" ) << std::endl;
+        std::cout << " - " <<
+        (ret ? "\033[92mPassed\033[0m":"\033[91mFailed\033[0m" )
+        << std::endl;
     }
 }
 """
@@ -34,11 +37,19 @@ def main():
         print(f"{arg} does not exist")
         sys.exit(-1)
 
-    pattern = re.compile(r"bool (test[0-9]+)")
     with open(arg) as fd:
         test_code = fd.read()
 
+    pattern = re.compile(r"bool (test[0-9]+)")
     test_funs = re.findall(pattern, test_code)
+
+    ignore_pattern = re.compile(r"IGNORE (test[0-9]+)")
+    ignore_funs = set(re.findall(ignore_pattern, test_code))
+
+    test_funs = [
+        fun if fun not in ignore_funs else "nullptr"
+        for fun in test_funs
+    ]
 
     main_f = test_code + "\n" + MAIN_F.replace(
         "test_funs",
