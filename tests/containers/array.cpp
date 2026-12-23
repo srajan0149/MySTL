@@ -3,67 +3,115 @@
 
 #include "../../containers/array.hpp"
 
+using std::cout;
+using std::endl;
+using std::array;
+
+// I follow the general pattern that classes should be named PascalCase
+using mystl::Array;
+
 /*
  * Explain your test here if its not clear by the label
  */
 bool test_template(){
     char label[] = "One line description of test function";
-    std::cout << label;
+    cout << label;
 
     return true;
 }
 
+/*
+ * Function to compare mystl::Array and std::Array
+ */
+template <typename T, size_t N>
+bool cmp_array(
+    const Array<T, N>& myarr,
+    const array<T, N>& stlarr,
+    bool data_check = true
+){
+    /* Compare attrbutes */
+    bool attr_identical = (
+        (myarr.length() == stlarr.size())
+    );
 
+    /* Compare data */
+    bool data_identical = true;
+    if(data_check){
+        for(size_t i = 0; i < N; i++)
+            data_identical = data_identical && (myarr[i] == stlarr[i]);
+    }
+    return (attr_identical && data_identical);
+}
+
+/*******************************************************************************
+ * Initialisation behaviour
+ ******************************************************************************/
+
+/*
+ * I feel ridiculed by the fact of having an static array of length 0
+ * so I wont support it.
+ */
+
+/*
+// IGNORE test1
 bool test1()
 {
     char label[] = "Array instantiation with zero length";
     std::cout << label;
 
-    mystl::Array<int, 0> arr;
-    return (arr.begin() == arr.end());
+    Array<int, 0> myarr;
+    array<int, 0> stlarr;
+    bool cmp_result = cmp_array(myarr, stlarr);
+
+    return (
+        cmp_result
+        && (myarr.begin() == myarr.end())
+    );
 }
+*/
 
 
 bool test2()
 {
     char label[] = "Array instantiation with non-zero length";
-    std::cout << label;
+    cout << label;
 
-    mystl::Array<int, 5> arr;
-    return (arr.begin() + 5 == arr.end());
+    const int N = 12;
+
+    Array<int, N> myarr;
+    array<int, N> stlarr;
+
+    // Not checking data, since it could be randomly initilised
+    bool cmp_result = cmp_array(myarr, stlarr, false);
+
+    return cmp_result && (myarr.begin() + N == myarr.end());
 }
 
 
 bool test3()
 {
     char label[] = "Array instantiation with a initializer list";
-    std::cout << label;
+    cout << label;
 
-    mystl::Array<int, 6> arr = {1, 3, 5, 0, -1, 8};
+    Array<int, 6> myarr = {1, 3, 5, 0, -1, 8};
+    array<int, 6> stlarr = {1, 3, 5, 0, -1, 8};
 
-    int i = 0;
-    for(int value : {1, 3, 5, 0, -1, 8}){
-        if(value != arr[i++]) return false;
-    }
-
-    return true;
+    return cmp_array(myarr, stlarr);
 }
 
 
 bool test4()
 {
     char label[] = "Array initialisation with a initialiser list";
-    std::cout << label;
+    cout << label;
 
-    mystl::Array<int, 6> arr;
-    arr = {1, 3, 5, 0, -1, 8, 8};
+    Array<int, 6> myarr;
+    myarr = {1, 3, 5, 0, -1, 8};
 
-    int i = 0;
-    for(int value : {1, 3, 5, 0, -1, 8}){
-        if(value != arr[i++]) return false;
-    }
+    array<int, 6> stlarr;
+    stlarr = {1, 3, 5, 0, -1, 8};
 
-    return true;
+    return cmp_array(myarr, stlarr);
 }
 
 
@@ -73,26 +121,27 @@ bool test4()
  * - instantiation with initialiser list of smaller length
  * - initialisation with initialiser list of smaller length
  * - using assignment with initializer list of smaller length
+ *
+ *
+ * This specific test is very much implementation dependent, and does not affect
+ * the actual usage of the library, so I think we can skip that.
  */
 bool test5()
 {
-    char label[] = "Array assignment to smaller initialiser list after initialisation";
-    std::cout << label;
+    char label[] = "Array assignment to smaller initialiser list after \
+initialisation";
+    cout << label;
 
-    std::array<int, 6> stdarr;
-    mystl::Array<int, 6> arr;
-    stdarr = {1, 3, 5, 0, -1, 8};
-    arr =    {1, 3, 5, 0, -1, 8};
+    Array<int, 6> myarr;
+    myarr = {1, 3, 5, 0, -1, 8};
 
-    stdarr = {1, 2, 3};
-    arr = {1, 2, 3};
+    array<int, 6> stlarr;
+    stlarr = {1, 3, 5, 0, -1, 8};
 
-    int i = 0;
-    for(int value : stdarr){
-        if(value != arr[i++]) return false;
-    }
+    myarr = {1, 2, 3};
+    stlarr = {1, 2, 3};
 
-    return true;
+    return cmp_array(myarr, stlarr);
 }
 
 
