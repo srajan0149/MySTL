@@ -153,8 +153,8 @@ bool test6()
     char label[] = "Iterator using range based for loop";
     std::cout << label;
 
-    std::array<double, 4> stdarr = {1, 3.4, 2, 5.7809};
-    mystl::Array<double, 4> myarr = {1, 3.4, 2, 5.7809};
+    array<double, 4> stdarr = {1, 3.4, 2, 5.7809};
+    Array<double, 4> myarr = {1, 3.4, 2, 5.7809};
 
     int i = 0;
     for(double value: myarr){
@@ -162,4 +162,24 @@ bool test6()
     }
 
     return true;
+}
+
+
+bool test7()
+{
+    char label[] = "Reverse iterators with char[]";
+    std::cout << label;
+
+    Array<char, 10> myarr = {"Hello"};
+    array<char, 10> stdarr = {"Hello"};
+
+    bool cmp_result = cmp_array(myarr, stdarr);
+
+    auto it1 = myarr.rbegin();
+    auto it2 = stdarr.rbegin();
+    while(it1 != myarr.rend() && it2 != stdarr.rend()){
+        if(*it1++ != *it2++) return false;
+    }
+
+    return cmp_result;
 }
