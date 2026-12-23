@@ -4,6 +4,7 @@
 #include <initializer_list>
 #include <stdexcept>
 #include <type_traits>
+#include <utility>
 
 using std::initializer_list;
 using std::size_t;
@@ -146,6 +147,13 @@ namespace mystl
             return temp;
         }
 
+        template <typename Int>
+        auto operator+= (Int n) -> ArrayIterator&
+        {
+            m_ptr += n;
+            return *this;
+        }
+
         auto operator-- () -> ArrayIterator&
         {
             if(isReverse) m_ptr++;
@@ -160,6 +168,14 @@ namespace mystl
             else m_ptr--;
             return temp;
         }
+
+        template <typename Int>
+        auto operator-= (Int n) -> ArrayIterator&
+        {
+            m_ptr -= n;
+            return *this;
+        }
+
 
         template <typename Int>
         friend auto operator+ (const ArrayIterator& it, Int n) -> ArrayIterator
@@ -438,8 +454,8 @@ namespace mystl
     template <typename T, size_t N>
     auto Array<T, N>::fill(value_type&& value) -> void
     {
-        value_type temp = move(value);
-        for(size_t i = 0; i < N; i++) m_data[i] = value;
+        value_type temp = std::move(value);
+        for(size_t i = 0; i < N; i++) m_data[i] = temp;
     }
 
 
