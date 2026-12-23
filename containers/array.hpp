@@ -9,6 +9,7 @@ using std::initializer_list;
 using std::size_t;
 using std::out_of_range;
 using std::conditional;
+using std::is_arithmetic;
 
 
 namespace mystl
@@ -242,7 +243,10 @@ namespace mystl
     -> Array<T, N>&
     {
         static_assert(M <= N);
-        for(size_t i = 0; i < M; i++) m_data[i] = arr[i];
+        size_t i = 0;
+        for(; i < M; i++) m_data[i] = arr[i];
+        // https://stackoverflow.com/a/17528324
+        if(is_arithmetic<T>()) for(; i < N; i++) m_data[i] = 0;
         return *this;
     }
 
