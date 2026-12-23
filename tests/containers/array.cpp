@@ -1,10 +1,12 @@
 #include <array>
 #include <iostream>
+#include <stdexcept>
 
 #include "../../containers/array.hpp"
 
 using std::cout;
 using std::array;
+using std::out_of_range;
 
 // I follow the general pattern that classes should be named PascalCase
 using mystl::Array;
@@ -180,6 +182,47 @@ bool test7()
     while(it1 != myarr.rend() && it2 != stdarr.rend()){
         if(*it1++ != *it2++) return false;
     }
+
+    return cmp_result;
+}
+
+
+bool test8()
+{
+    char label[] = "const_iterators";
+    std::cout << label;
+
+    Array<char, 10> myarr = {"Hello"};
+    array<char, 10> stdarr = {"Hello"};
+
+    bool cmp_result = cmp_array(myarr, stdarr);
+
+    auto it1 = myarr.cbegin();
+    auto it2 = stdarr.cbegin();
+    while(it1 != myarr.cend() && it2 != stdarr.cend()){
+        if(*it1++ != *it2++) return false;
+    }
+
+    return cmp_result;
+}
+
+
+bool test9(){
+    char label[] = "Fill test";
+    cout << label;
+
+    Array<array<char, 5>, 20> myarr;
+    array<array<char, 5>, 20> stdarr;
+    bool cmp_result = cmp_array(myarr, stdarr);
+
+    array<char, 5> a {"Hell"};
+    myarr.fill(a);              // lvalue test
+    stdarr.fill(a);
+    cmp_result = cmp_result && cmp_array(myarr, stdarr);
+
+    myarr.fill({"Worl"});       // rvalue test
+    stdarr.fill({"Worl"});
+    cmp_result = cmp_result && cmp_array(myarr, stdarr);
 
     return cmp_result;
 }
