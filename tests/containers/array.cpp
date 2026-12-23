@@ -227,3 +227,25 @@ bool test9()
 
     return cmp_result;
 }
+
+
+bool test10()
+{
+    char label[] = "Swap test";
+    cout << label;
+
+    Array<char, 20> myarr1 {"Hello World"};
+    array<char, 20> stdarr1 {"Hello World"};
+
+    Array<char, 20> myarr2 {"testing array"};
+    array<char, 20> stdarr2 {"testing array"};
+    bool cmp_result = cmp_array(myarr1, stdarr1);
+    cmp_result = cmp_result && cmp_array(myarr2, stdarr2);
+
+    myarr1.swap(myarr2);
+    stdarr1.swap(stdarr2);
+    cmp_result = cmp_result && cmp_array(myarr1, stdarr1);
+    cmp_result = cmp_result && cmp_array(myarr2, stdarr2);
+
+    return cmp_result;
+}
