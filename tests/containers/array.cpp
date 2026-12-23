@@ -4,7 +4,6 @@
 #include "../../containers/array.hpp"
 
 using std::cout;
-using std::endl;
 using std::array;
 
 // I follow the general pattern that classes should be named PascalCase
@@ -26,19 +25,19 @@ bool test_template(){
 template <typename T, size_t N>
 bool cmp_array(
     const Array<T, N>& myarr,
-    const array<T, N>& stlarr,
+    const array<T, N>& stdarr,
     bool data_check = true
 ){
     /* Compare attrbutes */
     bool attr_identical = (
-        (myarr.length() == stlarr.size())
+        (myarr.length() == stdarr.size())
     );
 
     /* Compare data */
     bool data_identical = true;
     if(data_check){
         for(size_t i = 0; i < N; i++)
-            data_identical = data_identical && (myarr[i] == stlarr[i]);
+            data_identical = data_identical && (myarr[i] == stdarr[i]);
     }
     return (attr_identical && data_identical);
 }
@@ -60,8 +59,8 @@ bool test1()
     std::cout << label;
 
     Array<int, 0> myarr;
-    array<int, 0> stlarr;
-    bool cmp_result = cmp_array(myarr, stlarr);
+    array<int, 0> stdarr;
+    bool cmp_result = cmp_array(myarr, stdarr);
 
     return (
         cmp_result
@@ -73,16 +72,16 @@ bool test1()
 
 bool test2()
 {
-    char label[] = "Array instantiation with non-zero length";
+    char label[] = "Array instantiation with non-zero length parameter";
     cout << label;
 
     const int N = 12;
 
     Array<int, N> myarr;
-    array<int, N> stlarr;
+    array<int, N> stdarr;
 
-    // Not checking data, since it could be randomly initilised
-    bool cmp_result = cmp_array(myarr, stlarr, false);
+    // Not checking data, since it could be randomly initialised
+    bool cmp_result = cmp_array(myarr, stdarr, false);
 
     return cmp_result && (myarr.begin() + N == myarr.end());
 }
@@ -90,28 +89,30 @@ bool test2()
 
 bool test3()
 {
-    char label[] = "Array instantiation with a initializer list";
+    char label[] = "Array initialisation with a brace initializer list";
     cout << label;
 
-    Array<int, 6> myarr = {1, 3, 5, 0, -1, 8};
-    array<int, 6> stlarr = {1, 3, 5, 0, -1, 8};
+    const int N = 6;
 
-    return cmp_array(myarr, stlarr);
+    Array<int, N> myarr = {1, 3, 5, 0, -1, 8};
+    array<int, N> stdarr = {1, 3, 5, 0, -1, 8};
+
+    return cmp_array(myarr, stdarr) && (myarr.begin() + N == myarr.end());
 }
 
 
 bool test4()
 {
-    char label[] = "Array initialisation with a initialiser list";
+    char label[] = "Copy assignment operator with static array";
     cout << label;
 
     Array<int, 6> myarr;
     myarr = {1, 3, 5, 0, -1, 8};
 
-    array<int, 6> stlarr;
-    stlarr = {1, 3, 5, 0, -1, 8};
+    array<int, 6> stdarr;
+    stdarr = {1, 3, 5, 0, -1, 8};
 
-    return cmp_array(myarr, stlarr);
+    return cmp_array(myarr, stdarr);
 }
 
 
@@ -125,6 +126,8 @@ bool test4()
  *
  * This specific test is very much implementation dependent, and does not affect
  * the actual usage of the library, so I think we can skip that.
+ * I was wrong, array is an aggregate. And this particular behaviour is tied to
+ * C-arrays. See https://stackoverflow.com/q/17528249
  */
 bool test5()
 {
@@ -135,25 +138,26 @@ initialisation";
     Array<int, 6> myarr;
     myarr = {1, 3, 5, 0, -1, 8};
 
-    array<int, 6> stlarr;
-    stlarr = {1, 3, 5, 0, -1, 8};
+    array<int, 6> stdarr;
+    stdarr = {1, 3, 5, 0, -1, 8};
 
     myarr = {1, 2, 3};
-    stlarr = {1, 2, 3};
+    stdarr = {1, 2, 3};
 
-    return cmp_array(myarr, stlarr);
+    return cmp_array(myarr, stdarr);
 }
 
 
-bool test6(){
+bool test6()
+{
     char label[] = "Iterator using range based for loop";
     std::cout << label;
 
     std::array<double, 4> stdarr = {1, 3.4, 2, 5.7809};
-    mystl::Array<double, 4> arr = {1, 3.4, 2, 5.7809};
+    mystl::Array<double, 4> myarr = {1, 3.4, 2, 5.7809};
 
     int i = 0;
-    for(double value: arr){
+    for(double value: myarr){
        if(value != stdarr[i++]) return false;
     }
 
