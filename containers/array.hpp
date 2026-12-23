@@ -462,9 +462,11 @@ namespace mystl
     template <typename T, size_t N>
     auto Array<T, N>::swap(Array<T, N>& other) -> void
     {
-        pointer temp = other.m_data;
-        other.m_data = m_data;
-        m_data = temp;
+        for(size_t i = 0; i < N; i++){
+            value_type temp = std::move(other.m_data[i]);
+            other.m_data[i] = std::move(m_data[i]);
+            m_data[i] = std::move(temp);
+        }
     }
 
 }   // namespace mystl
