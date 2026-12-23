@@ -4,5 +4,6 @@
 - [x] implement vector
 - [x] ~~complete tests for array~~ reimplement array (with the learnings I had
 with vector implementation)
-- [ ] complete tests for array
+- [x] complete tests for array
+- [ ] refactor vector with the more learning I had
 - [ ] complete tests for vector

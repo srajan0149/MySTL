@@ -10,11 +10,11 @@ Implementing data structures which can be accessed sequentially
 
 | Name of container | Short description | Status |
 | --- | --- | --- |
-| `array` | fixed size continguous array | started |
+| `Array` | fixed size continguous array | completed |
 | `deque` | double-ended queue | pending |
 | `forward_list` | singly-linked list | pending |
 | `list` | doubly-linked list | pending |
-| `vector` | resizable contiguous array | started |
+| `Vector` | resizable contiguous array | started |
 
 ## Associative containers
 Sorted data structures implementation that can be quickly searched in O(logn) 
