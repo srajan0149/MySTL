@@ -267,12 +267,15 @@ namespace mystl
         void swap(Array& other);
 
         // Relational Operators
-        friend bool operator== (const Array& lhs, const Array& rhs);
-        friend bool operator!= (const Array& lhs, const Array& rhs);
-        friend bool operator< (const Array& lhs, const Array& rhs);
-        friend bool operator<= (const Array& lhs, const Array& rhs);
-        friend bool operator> (const Array& lhs, const Array& rhs);
-        friend bool operator>= (const Array& lhs, const Array& rhs);
+        // /* You should declare these in the class if you want undefined
+        //  * reference error in your code
+        //  */
+        // friend bool operator== (const Array& lhs, const Array& rhs);
+        // friend bool operator!= (const Array& lhs, const Array& rhs);
+        // friend bool operator< (const Array& lhs, const Array& rhs);
+        // friend bool operator<= (const Array& lhs, const Array& rhs);
+        // friend bool operator> (const Array& lhs, const Array& rhs);
+        // friend bool operator>= (const Array& lhs, const Array& rhs);
     };
 
 
