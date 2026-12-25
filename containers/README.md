@@ -37,3 +37,16 @@ that can be quickly searched (O(1) average, O(n) worst-time complexity)
 | `unordered_map` | collection of key-value pairs, hashed by keys | pending |
 | `unordered_multiset` | collection of keys, hashed by keys | pending |
 | `unordered_mutlimap` | collection of key-value pairs, hashed by keys | pending |
+
+
+# Array
+```cpp
+template <typename T, std::size_t N>
+Array<T, N>;
+```
+## Breaking changes from `std::array`
+- `N = 0` (empty array) not allowd; It will give a static error if you try to 
+do that.
+- `size()` method is renamed to `length()`.
+- It is named `Array`, not `array` as in standard library.
+- `max_size()` method is absent.
