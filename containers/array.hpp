@@ -265,6 +265,14 @@ namespace mystl
         void fill(const_reference value);
         void fill(value_type&& value);
         void swap(Array& other);
+
+        // Relational Operators
+        friend bool operator== (const Array& lhs, const Array& rhs);
+        friend bool operator!= (const Array& lhs, const Array& rhs);
+        friend bool operator< (const Array& lhs, const Array& rhs);
+        friend bool operator<= (const Array& lhs, const Array& rhs);
+        friend bool operator> (const Array& lhs, const Array& rhs);
+        friend bool operator>= (const Array& lhs, const Array& rhs);
     };
 
 
@@ -469,5 +477,59 @@ namespace mystl
         }
     }
 
+
+    /***************************************************************************
+     * Relational Operators
+     **************************************************************************/
+    template <typename T, size_t N>
+    bool operator== (const Array<T, N>& lhs, const Array<T, N>& rhs)
+    {
+        for(size_t i = 0; i < N; i++)
+            if(lhs.m_data[i] != rhs.m_data[i]) return false;
+        return true;
+    }
+
+
+    template <typename T, size_t N>
+    bool operator!= (const Array<T, N>& lhs, const Array<T, N>& rhs)
+    {
+        return !operator== (lhs, rhs);
+    }
+
+
+    template <typename T, size_t N>
+    bool operator< (const Array<T, N>& lhs, const Array<T, N>& rhs)
+    {
+        for(size_t i = 0; i < N; i++){
+            if(lhs.m_data[i] < rhs.m_data[i]) return true;
+            if(lhs.m_data[i] > rhs.m_data[i]) return false;
+        }
+        return false;
+    }
+
+
+    template <typename T, size_t N>
+    bool operator<= (const Array<T, N>& lhs, const Array<T, N>& rhs)
+    {
+        for(size_t i = 0; i < N; i++){
+            if(lhs.m_data[i] < rhs.m_data[i]) return true;
+            if(lhs.m_data[i] > rhs.m_data[i]) return false;
+        }
+        return true;
+    }
+
+
+    template <typename T, size_t N>
+    bool operator> (const Array<T, N>& lhs, const Array<T, N>& rhs)
+    {
+        return !operator<= (lhs, rhs);
+    }
+
+
+    template <typename T, size_t N>
+    bool operator>= (const Array<T, N>& lhs, const Array<T, N>& rhs)
+    {
+        return !operator< (lhs, rhs);
+    }
 }   // namespace mystl
 #endif
