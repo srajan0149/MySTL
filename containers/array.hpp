@@ -6,15 +6,15 @@
 #include <type_traits>
 #include <utility>
 
-using std::initializer_list;
-using std::size_t;
-using std::out_of_range;
-using std::conditional;
-using std::is_arithmetic;
-
 
 namespace mystl
 {
+    using std::initializer_list;
+    using std::size_t;
+    using std::out_of_range;
+    using std::conditional;
+    using std::is_arithmetic;
+
     /***************************************************************************
      * Array iterator template template
      **************************************************************************/
