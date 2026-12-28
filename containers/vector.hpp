@@ -232,8 +232,31 @@ namespace mystl
     using std::move;
 
 
+
     /***************************************************************************
-     * Vector class declaration
+     * Forward declarations for friend operators
+     **************************************************************************/
+    template <typename T>
+    class Vector;
+
+    template <typename T>
+    bool operator== (const Vector<T>, const Vector<T>);
+    template <typename T>
+    bool operator==(const Vector<T>& lhs, const Vector<T>& rhs);
+    template <typename T>
+    bool operator!=(const Vector<T>& lhs, const Vector<T>& rhs);
+    template <typename T>
+    bool operator< (const Vector<T>& lhs, const Vector<T>& rhs);
+    template <typename T>
+    bool operator<=(const Vector<T>& lhs, const Vector<T>& rhs);
+    template <typename T>
+    bool operator> (const Vector<T>& lhs, const Vector<T>& rhs);
+    template <typename T>
+    bool operator>=(const Vector<T>& lhs, const Vector<T>& rhs);
+
+
+    /***************************************************************************
+     * Vector class defintion
      **************************************************************************/
     template <typename T>
     class Vector
@@ -259,6 +282,7 @@ namespace mystl
 
     public:
         // Constructors
+        Vector();
         Vector(size_t length);
         Vector(size_t length, const value_type& value);
         template <typename Iterator>
@@ -333,17 +357,20 @@ namespace mystl
         iterator emplace(iterator position, Args&&... args);
         template <typename...Args>
         void emplace_back(Args&&... args);
+        void swap(Vector& v1, Vector& v2);
 
         // Non-member function overloads
-        friend bool operator==(const Vector& lhs, const Vector& rhs);
-        friend bool operator!=(const Vector& lhs, const Vector& rhs);
-        friend bool operator< (const Vector& lhs, const Vector& rhs);
-        friend bool operator<=(const Vector& lhs, const Vector& rhs);
-        friend bool operator> (const Vector& lhs, const Vector& rhs);
-        friend bool operator>=(const Vector& lhs, const Vector& rhs);
-        friend void swap(Vector& v1, Vector& v2);
+        friend bool operator==<>(const Vector& lhs, const Vector& rhs);
+        friend bool operator!=<>(const Vector& lhs, const Vector& rhs);
+        friend bool operator< <>(const Vector& lhs, const Vector& rhs);
+        friend bool operator<=<>(const Vector& lhs, const Vector& rhs);
+        friend bool operator> <>(const Vector& lhs, const Vector& rhs);
+        friend bool operator>=<>(const Vector& lhs, const Vector& rhs);
     };
 
+
+    template <typename T>
+    Vector<T>::Vector() {}
 
     template <typename T>
     Vector<T>::Vector(size_t length)
