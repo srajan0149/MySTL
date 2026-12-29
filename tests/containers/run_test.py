@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CXX = "clang++ -Wall -Wextra -Wpedantic"
+CXX = "clang++ -Wall -Wextra -Wpedantic -O0"
 
 MAIN_F = """
 int main()

@@ -24,7 +24,7 @@ inline size_t smallestGreater2Power(size_t x) {
     x |= x >> 8;
     x |= x >> 16;
     x |= x >> 32;
-    return x;
+    return x + 1;
 }
 
 
@@ -322,11 +322,11 @@ public:
     const_reverse_iterator crend() const;
 
     // Capacity
-    size_t length();
+    size_t length() const;
     void resize(size_t length);
     void resize(size_t length, const value_type& value);
-    size_t capacity();
-    bool empty();
+    size_t capacity() const;
+    bool empty() const;
     void reserve(size_t capacity);
     void shrink_to_fit();
 
@@ -590,7 +590,7 @@ auto Vector<T>::crend() const -> const_reverse_iterator
  * Capacity
  ******************************************************************************/
 template <typename T>
-size_t Vector<T>::length() { return m_length; }
+size_t Vector<T>::length() const { return m_length; }
 
 
 template <typename T>
@@ -628,11 +628,11 @@ void Vector<T>::resize(size_t length, const_reference value)
 
 
 template <typename T>
-size_t Vector<T>::capacity() { return m_capacity; }
+size_t Vector<T>::capacity() const { return m_capacity; }
 
 
 template <typename T>
-bool Vector<T>::empty() { return !m_length; }
+bool Vector<T>::empty() const { return !m_length; }
 
 
 template <typename T>
