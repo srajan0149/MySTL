@@ -69,9 +69,6 @@ bool test2()
     Vector<int> myvec(5);
     vector<int> stdvec(5);
 
-    cout << myvec.length();
-    cout << stdvec.size();
-
     return cmp_vec(myvec, stdvec, false);
 }
 

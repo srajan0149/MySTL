@@ -389,6 +389,7 @@ Vector<T>::Vector(size_t length)
 {
     m_capacity = smallestGreater2Power(length);
     m_data = new value_type[m_capacity];
+    m_length = length;
 }
 
 
