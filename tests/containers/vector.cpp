@@ -1,10 +1,12 @@
 #include <vector>
 #include <iostream>
+#include <string>
 
 #include "../../containers/vector.hpp"
 
 using std::cout;
 using std::vector;
+using std::string;
 
 using mystl::Vector;
 
@@ -16,12 +18,13 @@ template <typename T>
 bool cmp_vec(
     const Vector<T>& myvec,
     const vector<T>& stdvec,
+    bool capcity_check = true,
     bool data_check = true
 ){
     // Compare attrbutes
     bool attr_identical = (
         (myvec.length() == stdvec.size())
-    // &&  (myvec.capacity() == stdvec.capacity())
+    &&  (capcity_check ? (myvec.capacity() == stdvec.capacity()) : true)
     );
 
     if(!attr_identical) return false;
@@ -69,17 +72,72 @@ bool test2()
     Vector<int> myvec(5);
     vector<int> stdvec(5);
 
-    return cmp_vec(myvec, stdvec, false);
+    return cmp_vec(myvec, stdvec, false, false);
 }
 
 
 bool test3()
 {
-    char label[] = "Brace Initializer list";
+    char label[] = "Initialisation with size and lvalue reference";
     cout << label;
 
-    Vector<int> myvec {1, 2, 3};
-    vector<int> stdvec {1, 2, 3};
+    string str = "Hello World";
 
-    return cmp_vec(myvec, stdvec);
+    Vector<string> myvec(5, str);
+    vector<string> stdvec(5, str);
+
+    return cmp_vec(myvec, stdvec, false, true);
+}
+
+
+bool test4()
+{
+    char label[] = "Initialisation with iterators";
+    cout << label;
+
+    string str = "Hello World";
+
+    Vector<char> myvec(str.begin(), str.end());
+    vector<char> stdvec(str.begin(), str.end());
+
+    return cmp_vec(myvec, stdvec, false, true);
+}
+
+
+bool test5()
+{
+    char label[] = "Copy constructor";
+    cout << label;
+
+    Vector<int> myvec1 {1, 2, 3};
+    Vector<int> myvec2(myvec1);
+    vector<int> stdvec1 {1, 2, 3};
+    vector<int> stdvec2(stdvec1);
+
+    return cmp_vec(myvec2, stdvec2);
+}
+
+
+bool test6()
+{
+    char label[] = "Move constructor";
+    cout << label;
+
+    Vector<double> myvec(Vector<double>({1, 2, 3, -5.9}));
+    vector<double> stdvec(vector<double>({1, 2, 3, -5.9}));
+
+    return cmp_vec(myvec, stdvec, false);
+}
+
+
+bool test7()
+{
+    char label[] = "Brace list initialisation";
+    cout << label;
+
+
+    Vector<double> myvec {1, 2, 3, -5.9};
+    vector<double> stdvec {1, 2, 3, -5.9};
+
+    return cmp_vec(myvec, stdvec, false);
 }
