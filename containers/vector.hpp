@@ -232,7 +232,6 @@ namespace mystl
 {
 using std::size_t;
 using std::initializer_list;
-using std::move;
 
 
 /***************************************************************************
@@ -602,7 +601,7 @@ void Vector<T>::resize(size_t length)
     else if(length > m_capacity){
         m_capacity = smallestGreater2Power(length);
         pointer data = new value_type[m_capacity];
-        for(size_t i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        for(size_t i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
         delete[] m_data;
         m_data = data;
     }
@@ -619,7 +618,7 @@ void Vector<T>::resize(size_t length, const_reference value)
         m_capacity = smallestGreater2Power(length);
         pointer data = new value_type[m_capacity];
         size_t i;
-        for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        for(i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
         for(; i < length; i++) data[i] = value;
         delete[] m_data;
         m_data = data;
@@ -641,7 +640,7 @@ void Vector<T>::reserve(size_t capacity)
 {
     if(capacity <= m_capacity) return;
     pointer data = new value_type[capacity];
-    for(size_t i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+    for(size_t i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
     delete[] m_data;
     m_data = data;
     m_capacity = capacity;
@@ -654,7 +653,7 @@ void Vector<T>::shrink_to_fit()
 {
     if(m_length == m_capacity) return;
     pointer data = new value_type[m_length];
-    for(size_t i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+    for(size_t i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
     delete[] m_data;
     m_data = data;
     m_capacity = m_length;
@@ -781,7 +780,7 @@ void Vector<T>::push_back(const_reference value)
         m_capacity = smallestGreater2Power(m_capacity + 1);
         pointer data = new value_type[m_capacity];
         size_t i;
-        for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        for(i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
         delete[] m_data;
         data[i] = value;
         m_data = data;
@@ -799,12 +798,12 @@ void Vector<T>::push_back(value_type&& value)
         m_capacity = smallestGreater2Power(m_capacity + 1);
         pointer data = new value_type[m_capacity];
         size_t i;
-        for(i = 0; i < m_length; i++) data[i] = move(m_data[i]);
+        for(i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
         delete[] m_data;
-        data[i] = move(value);
+        data[i] = std::move(value);
         m_data = data;
     }else{
-        m_data[m_length] = move(value);
+        m_data[m_length] = std::move(value);
     }
     m_length++;
 }
@@ -833,7 +832,7 @@ template <typename T>
 auto Vector<T>::insert(iterator position, value_type&& value)
 -> iterator
 {
-    value_type temp = move(value);
+    value_type temp = std::move(value);
     size_t index = position - begin();
     for(size_t i = index; i < m_length; i++) swap(temp, m_data[i]);
     push_back(temp);
@@ -852,14 +851,14 @@ auto Vector<T>::insert(
     value_type* arr = new value_type[arr_length];
 
     for(i = index, i = index; j < length && i < m_length; i++, j++){
-        arr[j] = move(m_data[i]);
+        arr[j] = std::move(m_data[i]);
         m_data[i] = value;
     }
 
     while(j++ < length) push_back(value);
 
     j = 0;
-    while(i < arr_length) push_back(move(arr[j++]));
+    while(i < arr_length) push_back(std::move(arr[j++]));
 
     delete[] arr;
     return begin() + index;
@@ -875,11 +874,11 @@ auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
     Vector<value_type> v;
     Iterator it = first;
     for(size_t i = index; i < m_length; i++, it++){
-        v.push_back(move(m_data[i]));
+        v.push_back(std::move(m_data[i]));
         m_data[i] = *it;
     }
     while(it != last) push_back(*it);
-    for(reference value: v) push_back(move(value));
+    for(reference value: v) push_back(std::move(value));
     return begin() + index;
 }
 
