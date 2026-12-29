@@ -15,6 +15,8 @@
 namespace
 {
 using std::size_t;
+
+
 inline size_t smallestGreater2Power(size_t x) {
     x |= x >> 1;
     x |= x >> 2;
@@ -645,7 +647,7 @@ void Vector<T>::reserve(size_t capacity)
 }
 
 
-// This does not using smallestGreater2Power
+// This does not use smallestGreater2Power
 template <typename T>
 void Vector<T>::shrink_to_fit()
 {
@@ -658,9 +660,9 @@ void Vector<T>::shrink_to_fit()
 }
 
 
-/*
-    * Element access
-    */
+/*******************************************************************************
+ * Element access
+ ******************************************************************************/
 template <typename T>
 auto Vector<T>::operator[] (size_t index) -> reference
 {
@@ -722,9 +724,9 @@ template <typename T>
 auto Vector<T>::data() const -> const_pointer { return m_data; }
 
 
-/*
-    * Modifiers
-    */
+/*******************************************************************************
+ * Modifiers
+ ******************************************************************************/
 template <typename T>
 template <typename Iterator>
 void Vector<T>::assign(Iterator first, Iterator last)
@@ -772,7 +774,8 @@ void Vector<T>::assign(initializer_list<value_type> ilist)
 
 
 template <typename T>
-void Vector<T>::push_back(const_reference value){
+void Vector<T>::push_back(const_reference value)
+{
     if(m_length == m_capacity){
         m_capacity = smallestGreater2Power(m_capacity + 1);
         pointer data = new value_type[m_capacity];
@@ -789,7 +792,8 @@ void Vector<T>::push_back(const_reference value){
 
 
 template <typename T>
-void Vector<T>::push_back(value_type&& value){
+void Vector<T>::push_back(value_type&& value)
+{
     if(m_length == m_capacity){
         m_capacity = smallestGreater2Power(m_capacity + 1);
         pointer data = new value_type[m_capacity];
@@ -806,7 +810,8 @@ void Vector<T>::push_back(value_type&& value){
 
 
 template <typename T>
-void Vector<T>::pop_back(){
+void Vector<T>::pop_back()
+{
     if(m_length) m_data[--m_length].~value_type();
 }
 
@@ -860,7 +865,6 @@ auto Vector<T>::insert(
 }
 
 
-
 template <typename T>
 template <typename Iterator>
 auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
@@ -880,7 +884,8 @@ auto Vector<T>::insert(iterator position, Iterator first, Iterator last)
 
 
 template <typename T>
-auto Vector<T>::erase(iterator position) -> iterator {
+auto Vector<T>::erase(iterator position) -> iterator
+{
     size_t index = position - begin();
     for(size_t i = index + 1; i < m_length; i++) swap(m_data[i-1], m_data[i]);
     pop_back();
@@ -896,7 +901,8 @@ auto Vector<T>::erase(iterator first, iterator last) -> iterator
 
 
 template <typename T>
-void Vector<T>::swap(Vector& other){
+void Vector<T>::swap(Vector& other)
+{
     swap(m_length, other.m_length);
     swap(m_capacity, other.m_capacity);
     swap(m_data, other.m_data);
@@ -932,7 +938,8 @@ void Vector<T>::emplace_back(Args&&... args)
 
 
 template <typename T>
-bool operator==(const Vector<T>& lhs, const Vector<T>& rhs){
+bool operator==(const Vector<T>& lhs, const Vector<T>& rhs)
+{
     if(lhs.m_length != rhs.m_length) return false;
     size_t length = (lhs.m_length < rhs.m_length) ? lhs.m_length : rhs.m_length;
     for(size_t i = 0; i < length; i++)
@@ -942,7 +949,8 @@ bool operator==(const Vector<T>& lhs, const Vector<T>& rhs){
 
 
 template <typename T>
-bool operator!=(const Vector<T>& lhs, const Vector<T>& rhs){
+bool operator!=(const Vector<T>& lhs, const Vector<T>& rhs)
+{
     return !operator== (lhs, rhs);
 }
 
