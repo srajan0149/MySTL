@@ -51,12 +51,15 @@ public:
     VectorIterator() {}
     VectorIterator(const pointer ptr): m_ptr{ptr} {}
 
-
-    VectorIterator(VectorIterator<T, true, isReverse>& it)
+    VectorIterator(const VectorIterator<T, isConst, isReverse>& it)
     {
         m_ptr = it.m_ptr;
     }
 
+    VectorIterator(const VectorIterator<T, !isConst, isReverse>& it)
+    {
+        m_ptr = it.m_ptr;
+    }
 
     /***********************************************************************
     * Copy assignment operator
