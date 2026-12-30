@@ -135,7 +135,6 @@ bool test_7()
     char label[] = "Brace list initialisation";
     cout << label;
 
-
     Vector<double> myvec {1, 2, 3, -5.9};
     vector<double> stdvec {1, 2, 3, -5.9};
 
@@ -150,7 +149,6 @@ bool test_8()
 {
     char label[] = "Copy assignment through vector lvalue reference";
     cout << label;
-
 
     Vector<double> myvec1 {1, 2, 3, -5.9};
     Vector<double> myvec2 = myvec1;
@@ -167,7 +165,6 @@ bool test_9()
     char label[] = "Copy assignment through vector rvalue reference";
     cout << label;
 
-
     Vector<double> myvec = Vector<double>({1, 2, 3, -5.9});
 
     vector<double> stdvec = vector<double>({1, 2, 3, -5.9});
@@ -181,7 +178,6 @@ bool test_10()
     char label[] = "Copy assignment through initializer list";
     cout << label;
 
-
     Vector<double> myvec = {1, 2, 3, -5.9};
 
     vector<double> stdvec = {1, 2, 3, -5.9};
@@ -191,5 +187,56 @@ bool test_10()
 
 
 /*******************************************************************************
- * Itearator tests
+ * Iterator tests
  ******************************************************************************/
+bool test_11()
+{
+    char label[] = "Range based for loop";
+    cout << label;
+
+    Vector<int> myvec {56, 454, 23456, 6942, -32, -2323};
+    vector<int> stdvec{56, 454, 23456, 6942, -32, -2323};
+
+    size_t i = 0;
+    for(int val: myvec){
+        if(val != stdvec[i++]) return false;
+    }
+
+    return true;
+}
+
+
+bool test_12()
+{
+    char label[] = "Reverse iterators";
+    std::cout << label;
+
+    Vector<int> myvec {56, 454, 23456, 6942, -32, -2323};
+    vector<int> stdvec{56, 454, 23456, 6942, -32, -2323};
+
+    auto it1 = myvec.rbegin();
+    auto it2 = stdvec.rbegin();
+    while(it1 != myvec.rend() && it2 != stdvec.rend()){
+        if(*it1++ != *it2++) return false;
+    }
+
+    return true;
+}
+
+
+bool test_13()
+{
+    char label[] = "Const reverse iterators";
+    std::cout << label;
+
+    Vector<int> myvec {56, 454, 23456, 6942, -32, -2323};
+    vector<int> stdvec{56, 454, 23456, 6942, -32, -2323};
+
+    auto it1 = myvec.crbegin();
+    auto it2 = stdvec.crbegin();
+    while(it1 != myvec.crend() && it2 != stdvec.crend()){
+        if(*it1++ != *it2++) return false;
+    }
+
+    return true;
+}
