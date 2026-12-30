@@ -52,8 +52,8 @@ bool cmp_array(
  */
 
 /*
-// IGNORE test1
-bool test1()
+// IGNORE test_1
+bool test_1()
 {
     char label[] = "Array instantiation with zero length";
     std::cout << label;
@@ -70,7 +70,7 @@ bool test1()
 */
 
 
-bool test2()
+bool test_2()
 {
     char label[] = "Array instantiation with non-zero length parameter";
     cout << label;
@@ -87,7 +87,7 @@ bool test2()
 }
 
 
-bool test3()
+bool test_3()
 {
     char label[] = "Array initialisation with a brace initializer list";
     cout << label;
@@ -101,7 +101,7 @@ bool test3()
 }
 
 
-bool test4()
+bool test_4()
 {
     char label[] = "Copy assignment operator with static array";
     cout << label;
@@ -129,7 +129,7 @@ bool test4()
  * I was wrong, array is an aggregate. And this particular behaviour is tied to
  * C-arrays. See https://stackoverflow.com/q/17528249
  */
-bool test5()
+bool test_5()
 {
     char label[] = "Array assignment to smaller initialiser list after \
 initialisation";
@@ -148,7 +148,7 @@ initialisation";
 }
 
 
-bool test6()
+bool test_6()
 {
     char label[] = "Iterator using range based for loop";
     std::cout << label;
@@ -165,7 +165,7 @@ bool test6()
 }
 
 
-bool test7()
+bool test_7()
 {
     char label[] = "Reverse iterators with char[]";
     std::cout << label;
@@ -185,7 +185,7 @@ bool test7()
 }
 
 
-bool test8()
+bool test_8()
 {
     char label[] = "const_iterators";
     std::cout << label;
@@ -205,7 +205,7 @@ bool test8()
 }
 
 
-bool test9()
+bool test_9()
 {
     char label[] = "Fill test";
     cout << label;
@@ -227,7 +227,7 @@ bool test9()
 }
 
 
-bool test10()
+bool test_10()
 {
     char label[] = "Swap test";
     cout << label;
@@ -249,7 +249,7 @@ bool test10()
 }
 
 
-bool test11()
+bool test_11()
 {
     char label[] = "Relational operators <, > and !=";
     cout << label;

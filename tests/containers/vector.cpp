@@ -53,7 +53,7 @@ bool test_template(){
 /*******************************************************************************
  * Initialisation tests
  ******************************************************************************/
-bool test1()
+bool test_1()
 {
     char label[] = "Empty Initialisation";
     cout << label;
@@ -64,7 +64,7 @@ bool test1()
 }
 
 
-bool test2()
+bool test_2()
 {
     char label[] = "Initialisation with size";
     cout << label;
@@ -76,7 +76,7 @@ bool test2()
 }
 
 
-bool test3()
+bool test_3()
 {
     char label[] = "Initialisation with size and lvalue reference";
     cout << label;
@@ -90,7 +90,7 @@ bool test3()
 }
 
 
-bool test4()
+bool test_4()
 {
     char label[] = "Initialisation with iterators";
     cout << label;
@@ -104,7 +104,7 @@ bool test4()
 }
 
 
-bool test5()
+bool test_5()
 {
     char label[] = "Copy constructor";
     cout << label;
@@ -118,7 +118,7 @@ bool test5()
 }
 
 
-bool test6()
+bool test_6()
 {
     char label[] = "Move constructor";
     cout << label;
@@ -130,7 +130,7 @@ bool test6()
 }
 
 
-bool test7()
+bool test_7()
 {
     char label[] = "Brace list initialisation";
     cout << label;
@@ -146,7 +146,7 @@ bool test7()
 /*******************************************************************************
  * Copy assignment operator tests
  ******************************************************************************/
-bool test8()
+bool test_8()
 {
     char label[] = "Copy assignment through vector lvalue reference";
     cout << label;
@@ -162,7 +162,7 @@ bool test8()
 }
 
 
-bool test9()
+bool test_9()
 {
     char label[] = "Copy assignment through vector rvalue reference";
     cout << label;
@@ -176,7 +176,7 @@ bool test9()
 }
 
 
-bool test10()
+bool test_10()
 {
     char label[] = "Copy assignment through initializer list";
     cout << label;

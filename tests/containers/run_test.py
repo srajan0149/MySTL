@@ -11,7 +11,7 @@ MAIN_F = """
 int main()
 {
     bool (*tests[])() = {
-        test_funs
+        TEST_FUNS
     };
 
     int i = 1;
@@ -40,10 +40,10 @@ def main():
     with open(arg) as fd:
         test_code = fd.read()
 
-    pattern = re.compile(r"bool (test[0-9]+)")
+    pattern = re.compile(r"bool (test_[0-9]+)")
     test_funs = re.findall(pattern, test_code)
 
-    ignore_pattern = re.compile(r"IGNORE (test[0-9]+)")
+    ignore_pattern = re.compile(r"IGNORE (test_[0-9]+)")
     ignore_funs = set(re.findall(ignore_pattern, test_code))
 
     test_funs = [
@@ -52,7 +52,7 @@ def main():
     ]
 
     main_f = test_code + "\n" + MAIN_F.replace(
-        "test_funs",
+        "TEST_FUNS",
         ','.join(test_funs)
     )
 
