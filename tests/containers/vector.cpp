@@ -141,3 +141,50 @@ bool test7()
 
     return cmp_vec(myvec, stdvec, false);
 }
+
+
+/*******************************************************************************
+ * Copy assignment operator tests
+ ******************************************************************************/
+bool test8()
+{
+    char label[] = "Copy assignment through vector lvalue reference";
+    cout << label;
+
+
+    Vector<double> myvec1 {1, 2, 3, -5.9};
+    Vector<double> myvec2 = myvec1;
+
+    vector<double> stdvec1 {1, 2, 3, -5.9};
+    vector<double> stdvec2 = stdvec1;
+
+    return cmp_vec(myvec2, stdvec2, false);
+}
+
+
+bool test9()
+{
+    char label[] = "Copy assignment through vector rvalue reference";
+    cout << label;
+
+
+    Vector<double> myvec = Vector<double>({1, 2, 3, -5.9});
+
+    vector<double> stdvec = vector<double>({1, 2, 3, -5.9});
+
+    return cmp_vec(myvec, stdvec, false);
+}
+
+
+bool test10()
+{
+    char label[] = "Copy assignment through initializer list";
+    cout << label;
+
+
+    Vector<double> myvec = {1, 2, 3, -5.9};
+
+    vector<double> stdvec = {1, 2, 3, -5.9};
+
+    return cmp_vec(myvec, stdvec, false);
+}
