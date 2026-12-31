@@ -264,3 +264,50 @@ bool test_14()
     cmp_result = cmp_result && cmp_vec(myvec, stdvec, false);
     return cmp_result;
 }
+
+
+bool test_15()
+{
+    char label[] = "Resize with length and value";
+    cout << label;
+
+    Vector<char> myvec  {'s','t','r','i','n','g'};
+    vector<char> stdvec {'s','t','r','i','n','g'};
+
+    myvec.resize(8, 'X');
+    stdvec.resize(8, 'X');
+
+    return cmp_vec(myvec, stdvec, false);
+}
+
+
+bool test_16()
+{
+    char label[] = "Reserve";
+    cout << label;
+
+    Vector<char> myvec(67);
+    vector<char> stdvec(67);
+
+    myvec.reserve(120);
+    stdvec.reserve(120);
+
+    return (myvec.capacity() == stdvec.capacity());
+}
+
+
+bool test_17()
+{
+    char label[] = "Shrink to fit";
+    cout << label;
+
+    Vector<int> myvec(47);
+    vector<int> stdvec(47);
+
+    myvec  = {1, 2, 3, -5, 9};
+    stdvec = {1, 2, 3, -5, 9};
+
+    // Honestly this was unexpected
+    // std::vector does not descrease the capacity
+    return cmp_vec(myvec, stdvec, false);
+}

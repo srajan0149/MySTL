@@ -488,7 +488,7 @@ Vector<T>& Vector<T>::operator= (initializer_list<value_type> ilist)
     typename initializer_list<value_type>::iterator it = ilist.begin();
     typename initializer_list<value_type>::iterator end = ilist.end();
     size_t index = 0;
-    while(it != end) m_data[index++] = *it;
+    while(it != end) m_data[index++] = *it++;
     m_length = index;
     return *this;
 }
