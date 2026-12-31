@@ -728,7 +728,15 @@ void Vector<T>::assign(Iterator first, Iterator last)
     size_t i = 0;
     Iterator it = first;
     for(; i < m_capacity && it != last; i++, it++) m_data[i] = *it;
-    while(it++ != last) push_back(*it);
+    if(i == m_capacity && it == last){
+        return;
+    }else if(i == m_capacity && it != last) {
+        while(it != last) push_back(*it++);
+    }else if(i != m_capacity && it == last) {
+        size_t length = i;
+        while(i < m_length) m_data[i++].~value_type();
+        m_length = length;
+    }
 }
 
 
@@ -740,7 +748,7 @@ void Vector<T>::assign(size_t length, const_reference value)
         for(i = 0; i < length; i++) m_data[i] = value;
         for(; i < m_length; i++) m_data[i].~value_type();
     }else{
-        m_capacity = smallestGreater2Power(length);
+        m_capacity = length;
         delete[] m_data;
         m_data = new value_type[m_capacity];
         for(size_t i = 0; i < length; i++) m_data[i] = value;

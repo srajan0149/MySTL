@@ -311,3 +311,22 @@ bool test_17()
     // std::vector does not descrease the capacity
     return cmp_vec(myvec, stdvec, false);
 }
+
+
+bool test_18()
+{
+    char label[] = "Assign using iterators";
+    cout << label;
+
+    Vector<char> myvec(42);
+    vector<char> stdvec(42);
+
+    string s = "Hello World";
+
+    myvec.assign(s.begin(), s.end());
+    stdvec.assign(s.begin(), s.end());
+
+    return cmp_vec(myvec, stdvec, false);
+    // After this, I think I should'nt have tested capacity
+    // as I dont know what logic they used in it.
+}
