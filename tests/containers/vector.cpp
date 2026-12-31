@@ -72,7 +72,7 @@ bool test_2()
     Vector<int> myvec(5);
     vector<int> stdvec(5);
 
-    return cmp_vec(myvec, stdvec, false, false);
+    return cmp_vec(myvec, stdvec, true, false);
 }
 
 
@@ -86,7 +86,7 @@ bool test_3()
     Vector<string> myvec(5, str);
     vector<string> stdvec(5, str);
 
-    return cmp_vec(myvec, stdvec, false, true);
+    return cmp_vec(myvec, stdvec, true, true);
 }
 
 
@@ -126,7 +126,7 @@ bool test_6()
     Vector<double> myvec(Vector<double>({1, 2, 3, -5.9}));
     vector<double> stdvec(vector<double>({1, 2, 3, -5.9}));
 
-    return cmp_vec(myvec, stdvec, false);
+    return cmp_vec(myvec, stdvec, true);
 }
 
 
@@ -138,7 +138,7 @@ bool test_7()
     Vector<double> myvec {1, 2, 3, -5.9};
     vector<double> stdvec {1, 2, 3, -5.9};
 
-    return cmp_vec(myvec, stdvec, false);
+    return cmp_vec(myvec, stdvec, true);
 }
 
 
@@ -156,7 +156,7 @@ bool test_8()
     vector<double> stdvec1 {1, 2, 3, -5.9};
     vector<double> stdvec2 = stdvec1;
 
-    return cmp_vec(myvec2, stdvec2, false);
+    return cmp_vec(myvec2, stdvec2, true);
 }
 
 
@@ -169,7 +169,7 @@ bool test_9()
 
     vector<double> stdvec = vector<double>({1, 2, 3, -5.9});
 
-    return cmp_vec(myvec, stdvec, false);
+    return cmp_vec(myvec, stdvec, true);
 }
 
 
@@ -182,7 +182,7 @@ bool test_10()
 
     vector<double> stdvec = {1, 2, 3, -5.9};
 
-    return cmp_vec(myvec, stdvec, false);
+    return cmp_vec(myvec, stdvec, true);
 }
 
 
@@ -209,7 +209,7 @@ bool test_11()
 bool test_12()
 {
     char label[] = "Reverse iterators";
-    std::cout << label;
+    cout << label;
 
     Vector<int> myvec {56, 454, 23456, 6942, -32, -2323};
     vector<int> stdvec{56, 454, 23456, 6942, -32, -2323};
@@ -227,7 +227,7 @@ bool test_12()
 bool test_13()
 {
     char label[] = "Const reverse iterators";
-    std::cout << label;
+    cout << label;
 
     Vector<int> myvec {56, 454, 23456, 6942, -32, -2323};
     vector<int> stdvec{56, 454, 23456, 6942, -32, -2323};
@@ -239,4 +239,28 @@ bool test_13()
     }
 
     return true;
+}
+
+
+/*******************************************************************************
+ * Capcity tests
+ ******************************************************************************/
+bool test_14()
+{
+    char label[] = "Resize with length";
+    cout << label;
+
+    Vector<int> myvec {56, 454, 23456, 6942, -32, -2323};
+    vector<int> stdvec{56, 454, 23456, 6942, -32, -2323};
+
+    myvec.resize(10);
+    stdvec.resize(10);
+
+    bool cmp_result = cmp_vec(myvec, stdvec, false);
+
+    myvec.resize(3);
+    stdvec.resize(3);
+
+    cmp_result = cmp_result && cmp_vec(myvec, stdvec, false);
+    return cmp_result;
 }

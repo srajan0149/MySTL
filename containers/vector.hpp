@@ -390,7 +390,7 @@ template <typename T>
 Vector<T>::Vector(size_t length)
 {
     m_capacity = length;
-    m_data = new value_type[m_capacity];
+    m_data = new value_type[m_capacity]{};
     m_length = length;
 }
 
@@ -595,11 +595,11 @@ size_t Vector<T>::length() const { return m_length; }
 template <typename T>
 void Vector<T>::resize(size_t length)
 {
-    if(length <= m_length)
+    if(length < m_length)
         for(size_t i = length; i < m_length; i++) m_data[i].~value_type();
     else if(length > m_capacity){
         m_capacity = length;
-        pointer data = new value_type[m_capacity];
+        pointer data = new value_type[m_capacity]{};
         for(size_t i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
         delete[] m_data;
         m_data = data;
@@ -611,11 +611,11 @@ void Vector<T>::resize(size_t length)
 template <typename T>
 void Vector<T>::resize(size_t length, const_reference value)
 {
-    if(length <= m_length)
+    if(length < m_length)
         for(size_t i = length; i < m_length; i++) m_data[i].~value_type();
     else if(length > m_capacity){
         m_capacity = length;
-        pointer data = new value_type[m_capacity];
+        pointer data = new value_type[m_capacity]{};
         size_t i;
         for(i = 0; i < m_length; i++) data[i] = std::move(m_data[i]);
         for(; i < length; i++) data[i] = value;
