@@ -276,7 +276,6 @@ public:
     using reference = T&;
     using const_reference = const T&;
     using pointer = T*;
-    using const_pointer = const T*;
 
     using iterator = VectorIterator<T, false, false>;
     using const_iterator = VectorIterator<T, true, false>;
@@ -342,7 +341,6 @@ public:
     reference back();
     const_reference back() const;
     pointer data();
-    const_pointer data() const;
 
     // Modifiers
     template <typename Iterator>
@@ -679,7 +677,8 @@ auto Vector<T>::operator[] (size_t index) const -> const_reference
 template <typename T>
 auto Vector<T>::at(size_t index) -> reference
 {
-    if(index >= m_length) throw std::out_of_range("Can not access element out of range");
+    if(index >= m_length)
+        throw std::out_of_range("Can not access element out of range");
     return m_data[index];
 }
 
@@ -717,10 +716,6 @@ auto Vector<T>::back() const -> const_reference
 
 template <typename T>
 auto Vector<T>::data() -> pointer { return m_data; }
-
-
-template <typename T>
-auto Vector<T>::data() const -> const_pointer { return m_data; }
 
 
 /*******************************************************************************
