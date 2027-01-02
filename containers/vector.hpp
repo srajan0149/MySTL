@@ -841,28 +841,52 @@ auto Vector<T>::insert(iterator position, value_type&& value)
     return begin() + index;
 }
 
-
+#include <iostream>
 template <typename T>
 auto Vector<T>::insert(
     iterator position, size_t length, const_reference value
 ) -> iterator
 {
-    size_t i, j;
     size_t index = position - begin();
-    size_t arr_length = (length < m_length - j)? length : m_length - j;
-    value_type* arr = new value_type[arr_length];
+    size_t tail_len = m_length - index;
 
-    for(i = index, i = index; j < length && i < m_length; i++, j++){
-        arr[j] = std::move(m_data[i]);
-        m_data[i] = value;
+    if(tail_len <= length){
+        pointer arr = new value_type[tail_len];
+        for(size_t i = 0; i < tail_len; i++){
+            arr[i] = std::move(m_data[i + index]);
+            m_data[i + index] = value;
+        }
+        std::cout << std::endl;
+        size_t remaining = length - tail_len;
+        while(remaining--) push_back(value);
+        for(size_t j = 0; j < tail_len; j++) push_back(std::move(arr[j]));
+        delete[] arr;
+    }else{
+        pointer circular_buf = new value_type[length];
+        for(size_t i = 0; i < length; i++) circular_buf[i] = value;
+        size_t i = 0;
+        size_t j = 0;
+        for(auto &val: *this) std::cout << val << " ";
+        std::cout << std::endl;
+
+        std::printf("length: %zd", length);
+        while(tail_len--){
+            std::printf("swap: %zd %zd\n", i, j + index);
+            std::swap(circular_buf[i], m_data[j+index]);
+            i = (i + 1) % length;
+            j++;
+            for(auto &val: *this) std::cout << val << " ";
+            std::cout << std::endl;
+        }
+        while(length--){
+            push_back(std::move(circular_buf[i]));
+            i = (i + 1) % length;
+            for(auto &val: *this) std::cout << val << " ";
+            std::cout << std::endl;
+        }
+        delete[] circular_buf;
     }
 
-    while(j++ < length) push_back(value);
-
-    j = 0;
-    while(i < arr_length) push_back(std::move(arr[j++]));
-
-    delete[] arr;
     return begin() + index;
 }
 
