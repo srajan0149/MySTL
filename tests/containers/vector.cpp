@@ -313,6 +313,9 @@ bool test_17()
 }
 
 
+/*******************************************************************************
+ * Modifier tests
+ ******************************************************************************/
 bool test_18()
 {
     char label[] = "Assign using iterators";
@@ -329,4 +332,104 @@ bool test_18()
     return cmp_vec(myvec, stdvec, false);
     // After this, I think I should'nt have tested capacity
     // as I dont know what logic they used in it.
+}
+
+
+bool test_19()
+{
+    char label[] = "Assign using length and value reference";
+    cout << label;
+
+    Vector<float> myvec(23);
+    vector<float> stdvec(23);
+
+    float value = 3.14159265;
+
+    myvec.assign(13, value);
+    stdvec.assign(13, value);
+
+    return cmp_vec(myvec, stdvec);
+}
+
+
+bool test_20()
+{
+    char label[] = "Assign using initializer list";
+    cout << label;
+
+    Vector<float> myvec(23);
+    vector<float> stdvec(23);
+
+    myvec.assign( {1, 2, 3, 4, -4229});
+    stdvec.assign({1, 2, 3, 4, -4229});
+
+    return cmp_vec(myvec, stdvec);
+}
+
+
+bool test_21()
+{
+    char label[] = "Push back taking lvalue reference";
+    cout << label;
+
+    Vector<string> myvec(21);
+    vector<string> stdvec(21);
+
+    string s = "Happy New Year";
+
+    myvec.push_back(s);
+    stdvec.push_back(s);
+
+    return cmp_vec(myvec, stdvec, false);
+}
+
+
+bool test_22()
+{
+    char label[] = "Push back taking rvalue reference";
+    cout << label;
+
+    Vector<string> myvec(21);
+    vector<string> stdvec(21);
+
+    myvec.push_back("Happy New Year");
+    stdvec.push_back("Happy New Year");
+
+    return cmp_vec(myvec, stdvec, false);
+}
+
+
+bool test_23()
+{
+    char label[] = "Pop back";
+    cout << label;
+
+    Vector<double> myvec {1, 2, 3, -5.9};
+    vector<double> stdvec {1, 2, 3, -5.9};
+
+    myvec.pop_back();
+    stdvec.pop_back();
+
+    return cmp_vec(myvec, stdvec);
+}
+
+
+bool test_24()
+{
+    char label[] = "Insert using iterator and lvalue reference";
+    cout << label;
+
+    Vector<double> myvec {1, 2, 3, -5.9};
+    vector<double> stdvec {1, 2, 3, -5.9};
+
+    double value1 = -3.1415;
+    double value2 = -6.1415;
+
+    myvec.insert(myvec.begin(), value1);
+    myvec.insert(myvec.begin() + 4, value2);
+
+    stdvec.insert(stdvec.begin(), value1);
+    stdvec.insert(stdvec.begin() + 4, value2);
+
+    return cmp_vec(myvec, stdvec);
 }

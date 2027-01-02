@@ -824,7 +824,7 @@ auto Vector<T>::insert(iterator position, const_reference value)
 {
     value_type temp = value;
     size_t index = position - begin();
-    for(size_t i = index; i < m_length; i++) swap(temp, m_data[i]);
+    for(size_t i = index; i < m_length; i++) std::swap(temp, m_data[i]);
     push_back(temp);
     return begin() + index;
 }
@@ -836,7 +836,7 @@ auto Vector<T>::insert(iterator position, value_type&& value)
 {
     value_type temp = std::move(value);
     size_t index = position - begin();
-    for(size_t i = index; i < m_length; i++) swap(temp, m_data[i]);
+    for(size_t i = index; i < m_length; i++) std::swap(temp, m_data[i]);
     push_back(temp);
     return begin() + index;
 }
