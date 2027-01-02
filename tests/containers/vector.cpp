@@ -433,3 +433,42 @@ bool test_24()
 
     return cmp_vec(myvec, stdvec);
 }
+
+
+bool test_25()
+{
+    char label[] = "Insert using iterator and lvalue reference";
+    cout << label;
+
+    Vector<double> myvec {1, 2, 3, -5.9};
+    vector<double> stdvec {1, 2, 3, -5.9};
+
+    myvec.insert(myvec.begin(), -14);
+    myvec.insert(myvec.begin() + 4, -901);
+
+    stdvec.insert(stdvec.begin(), -14);
+    stdvec.insert(stdvec.begin() + 4, -901);
+
+    return cmp_vec(myvec, stdvec);
+}
+
+
+bool test_26()
+{
+    char label[] = "Insert usng iterator, length and lvalue reference";
+    cout << label;
+
+    Vector<double> myvec {1, 2, 3, -5.9};
+    vector<double> stdvec {1, 2, 3, -5.9};
+
+    double value1 = -3.1415;
+    double value2 = -6.1415;
+
+    myvec.insert(myvec.begin(),      5, value1);
+    myvec.insert(myvec.begin() +  4, 2, value2);
+
+    stdvec.insert(stdvec.begin(),    5, value1);
+    stdvec.insert(stdvec.begin() + 4, 2, value2);
+
+    return cmp_vec(myvec, stdvec);
+}
